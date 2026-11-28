@@ -46,3 +46,12 @@ O documento contém telefone, e-mail e fotografia pessoal, mas esses dados **nã
 5. A página tem `noindex,follow` enquanto o conteúdo público continua em evolução.
 
 O código principal é estático: nenhum servidor, API ou envio automático de dados pessoais.
+
+## Organização curricular
+
+- **Homepage** (`/`): mostra três destaques essenciais (experiência, escolaridade e formação) e um acesso ao currículo completo.
+- **Currículo** (`/curriculo/`): apresenta experiência, escolaridade, formação complementar e formação modular em cartões consistentes.
+- **Fonte de dados** (`src/data/curriculo.ts`): dados transcritos do currículo fornecido. As duas páginas reutilizam a mesma fonte, para evitar informações divergentes.
+- **Estilos** (`src/styles/curriculo.css`): apresentação responsiva da página dedicada, preservando a Boutique Relacional 2.3.
+
+O PDF de origem, o número de telefone e o e-mail nele presentes não foram colocados no repositório. As informações do percurso posterior a 2020 precisam de confirmação antes de serem adicionadas.
