@@ -24,7 +24,7 @@ const htmlByPath = new Map(
 const idsByFile = new Map();
 const errors = [];
 for (const [file, html] of htmlByPath) {
-  const ids = [...html.matchAll(/\bid\s*=\s*(["'])(.*?)\1/g)].map(m => m[2]);
+  const ids = [...html.matchAll(/\s+id\s*=\s*(["'])(.*?)\1/g)].map(m => m[2]);
   const duplicateIds = ids.filter((id, i) => ids.indexOf(id) !== i);
   for (const id of new Set(duplicateIds)) {
     errors.push(`${relative(dist, file)}: ID duplicado "${id}"`);
@@ -35,7 +35,7 @@ for (const [file, html] of htmlByPath) {
 let linksChecked = 0;
 for (const [file, html] of htmlByPath) {
   const route = '/' + relative(dist, file).replaceAll('\\', '/').replace(/index\.html$/, '');
-  for (const match of html.matchAll(/<a\b[^>]*\bhref\s*=\s*(["'])(.*?)\1/gi)) {
+  for (const match of html.matchAll(/<a\b[^>]*\s+href\s*=\s*(["'])(.*?)\1/gi)) {
     const href = match[2].replaceAll('&amp;', '&');
     if (!href || href === '#') continue;
     let url;
