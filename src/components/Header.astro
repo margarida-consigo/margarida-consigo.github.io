@@ -19,7 +19,6 @@ const fragment = (id) => isHome ? `#${id}` : `${home}#${id}`;
     <nav class="primary-nav" id="menu-principal" aria-label={en ? 'Main navigation' : 'Navegação principal'}>
       <a href={fragment('sobre')}>{en ? 'About Isabel' : 'A Isabel'}</a>
       <a href={fragment('abordagem')}>{en ? 'Approach' : 'Como trabalho'}</a>
-      <a href={fragment('portfolio')}>{en ? 'Portfolio' : 'Projetos'}</a>
       <a href={resume} aria-current={isHome ? undefined : 'page'}>{en ? 'Resume' : 'Currículo'}</a>
       <a href={fragment('contacto')} class="nav-cta">{en ? 'Get in touch' : 'Falar com a Isabel'} <span aria-hidden="true">↗</span></a>
       <span class="locale-switch" aria-label={en ? 'Choose language' : 'Escolher idioma'}>
