@@ -89,7 +89,7 @@ jobs:
           grep -q 'src="/assets/monograma.png"' dist/en/index.html
           grep -q 'Proximidade. Confiança.' dist/index.html
           grep -q 'good connection.' dist/en/index.html
-          if grep -q '<span>ISABEL CARVALHO</span>' dist/index.html; then exit 1; fi
+          # O nome deve continuar na faixa inferior do hero; só a etiqueta do cartão foi removida.
           if grep -q '<span>IDENTIDADE</span>' dist/index.html; then exit 1; fi
           if grep -q '<span>IDENTITY</span>' dist/en/index.html; then exit 1; fi
           grep -q "/en/resume/" dist/en/index.html
