@@ -26,6 +26,7 @@ jobs:
           node --check src/scripts/site.js
           node --check src/scripts/navigation.js
           node --check src/scripts/contact.js
+          node --check src/scripts/back-to-top.js
       - name: Compilar Astro
         run: npm run build
       - name: Testar artefactos estáticos
@@ -34,6 +35,14 @@ jobs:
           test -s dist/curriculo/index.html
           test -s dist/en/index.html
           test -s dist/en/resume/index.html
+          grep -q 'id="floating-back-to-top"' dist/index.html
+          grep -q 'id="floating-back-to-top"' dist/curriculo/index.html
+          grep -q 'id="floating-back-to-top"' dist/en/index.html
+          grep -q 'id="floating-back-to-top"' dist/en/resume/index.html
+          grep -q 'Voltar ao topo' dist/index.html
+          grep -q 'Back to top' dist/en/index.html
+          if grep -q 'class="back-top"' dist/index.html; then exit 1; fi
+          if grep -q 'class="back-top"' dist/en/index.html; then exit 1; fi
           test -s dist/assets/logo-horizontal.png
           test -d dist/_astro
           find dist/_astro -type f -name '*.css' | grep -q .
