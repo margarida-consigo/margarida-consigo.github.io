@@ -24,6 +24,9 @@ const portfolio = read('src/components/Portfolio.astro');
 const opportunities = read('src/components/Oportunidades.astro');
 const header = read('src/components/Header.astro');
 const footer = read('src/components/Footer.astro');
+const backToTop = read('src/components/BackToTop.astro');
+const backToTopCss = read('src/styles/back-to-top.css');
+const backToTopScript = read('src/scripts/back-to-top.js');
 const brand = read('src/components/BrandImage.astro');
 const routes = read('src/i18n/routes.ts');
 const checks = [
@@ -49,6 +52,12 @@ const checks = [
   [cvData.includes('Gestão Integrada de Recursos Humanos') && cvDataEn.includes('Integrated Human Resources Management'), 'Training accurately translated'],
   [!/(?:\+351\s*)?9\d{8}\b/.test(readAll('src/components/CurriculoEn.astro','src/pages/en/resume.astro','src/data/resume.en.ts')) && !/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i.test(readAll('src/components/CurriculoEn.astro','src/pages/en/resume.astro','src/data/resume.en.ts')), 'No private CV contact data published'],
   [footer.includes('<BrandImage') && footer.includes('paths[locale].home'), 'Shared footer goes to localized homepage'],
+  [!footer.includes('class="back-top"') && !footer.includes('href="#topo"'), 'Old footer arrow removed'],
+  [layout.includes('<BackToTop locale={locale} />') && layout.includes("import '../styles/back-to-top.css'"), 'Shared floating button rendered once from base layout'],
+  [backToTop.includes('id="floating-back-to-top"') && backToTop.includes('type="button"') && backToTop.includes('hidden') && backToTop.includes("'Back to top'") && backToTop.includes("'Voltar ao topo'"), 'Accessible localized PT/EN control initially hidden'],
+  [backToTopCss.includes('position: fixed') && backToTopCss.includes('.floating-back-to-top[hidden]') && backToTopCss.includes('env(safe-area-inset-bottom'), 'Fixed button safe on mobile and invisible near top'],
+  [backToTopScript.includes("window.addEventListener('scroll'") && backToTopScript.includes("button.hidden =") && backToTopScript.includes('window.scrollTo') && backToTopScript.includes('reducedMotion.matches'), 'Scroll visibility and working reduced-motion-aware return to top'],
+  [script.includes('initBackToTop();'), 'Shared client script initializes floating control'],
   [script.includes('initNavigation();') && script.includes('initContact();') && navigation.includes('Close menu'), 'Localized interactive navigation'],
   [contact.includes('Message copied. No data has been sent.') && !/fetch\(|XMLHttpRequest|sendBeacon/.test(contact), 'English contact messaging remains local-only'],
   [headings.includes('class="section-heading-row"') && portfolio.includes('<SectionHeading') && opportunities.includes('<SectionHeading'), 'Reusable shared section heading'],
