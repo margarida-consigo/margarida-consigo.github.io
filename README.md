@@ -17,11 +17,16 @@ A saída da compilação é `dist/`. O website publicado é `https://margarida-c
 
 ## Estrutura
 
-- `src/layouts/BaseLayout.astro` — metadados e recursos comuns.
-- `src/components/` — secções independentes do website, incluindo `Curriculo.astro`.
-- `src/pages/index.astro` — composição da página inicial.
-- `public/` — recursos estáticos e CSS/JS originais, sem alterações estruturais ao design.
-- `.github/workflows/astro.yml` — compilação e publicação pelo GitHub Actions.
+- `src/layouts/BaseLayout.astro` — estrutura HTML, metadados e recursos partilhados.
+- `src/pages/` — rotas `/` e `/curriculo/`.
+- `src/components/` — componentes e secções reutilizáveis, incluindo `BrandImage.astro` e `SectionHeading.astro`.
+- `src/data/curriculo.ts` — dados curriculares partilhados pelas páginas.
+- `src/styles/site.css` — CSS global consolidado na mesma ordem de cascata do design aprovado; otimizado pelo Astro.
+- `src/styles/curriculo.css` — estilos específicos da página do currículo.
+- `src/scripts/` — módulos de navegação, contacto local e inicialização (compilados pelo Astro).
+- `public/assets/` — imagens estáticas da identidade, preservadas e a substituir pelos SVG originais quando aprovados.
+- `scripts/check-source.mjs` — verificações de identidade, conteúdo, privacidade e arquitetura.
+- `.github/workflows/astro.yml` — validações e compilação para GitHub Pages.
 
 ## Currículo
 
@@ -39,11 +44,10 @@ O documento contém telefone, e-mail e fotografia pessoal, mas esses dados **nã
 
 ## Publicação
 
-1. Criar/validar a PR da migração.
-2. Confirmar CI Astro verde (a instalação de dependências necessita de acesso ao npm no GitHub Actions).
-3. Fazer merge em `main` após revisão.
-4. Em Settings → Pages, selecionar **GitHub Actions** como origem. O fluxo `astro.yml` publica `dist/` no Pages.
-5. A página tem `noindex,follow` enquanto o conteúdo público continua em evolução.
+1. Submeter alterações à branch de revisão e confirmar os testes automatizados.
+2. Integrar em `main` apenas quando a compilação e a estrutura estiverem validadas.
+3. Em Settings → Pages, confirmar **GitHub Actions** como origem. O workflow publica `dist/`.
+4. O website mantém `noindex,follow` até à aprovação editorial e de SEO.
 
 O código principal é estático: nenhum servidor, API ou envio automático de dados pessoais.
 
@@ -55,3 +59,11 @@ O código principal é estático: nenhum servidor, API ou envio automático de d
 - **Estilos** (`src/styles/curriculo.css`): apresentação responsiva da página dedicada, preservando a Boutique Relacional 2.3.
 
 O PDF de origem, o número de telefone e o e-mail nele presentes não foram colocados no repositório. As informações do percurso posterior a 2020 precisam de confirmação antes de serem adicionadas.
+
+## Refatorização técnica
+
+A antiga estrutura HTML/CSS/JavaScript estático foi convertida para utilização nativa da pipeline Astro: um CSS global consolidado, JavaScript modular compilado e componentes reutilizáveis. A concatenação dos estilos respeita a ordem original de cascata; não pretende alterar a identidade Boutique Relacional 2.3 nem a localização dos elementos na página.
+
+O design, o monograma e as imagens existentes não foram redesenhados. Como as versões SVG oficiais ainda não foram fornecidas, mantemos os PNG originais da versão aprovada; o carregamento do logótipo no rodapé é diferido.
+
+O formulário continua sem envio, armazenamento ou análise de dados. Não foram adicionadas bibliotecas de UI, integrações externas nem dependências pagas. Não se alteram os conteúdos curriculares nem os contactos pessoais pendentes de validação.
