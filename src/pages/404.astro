@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/curriculo.css';
+---
+<BaseLayout isNotFound={true} title="Página não encontrada | Isabel Carvalho" description="A página pedida não está disponível. Aceda ao website de Isabel Carvalho.">
+  <a class="skip-link" href="#conteudo">Saltar para o conteúdo</a>
+  <Header />
+  <main id="conteudo" class="resume-page">
+    <section class="resume-hero" aria-labelledby="notfound-heading">
+      <div class="container">
+        <p class="resume-eyebrow">404 / PÁGINA NÃO ENCONTRADA</p>
+        <h1 id="notfound-heading">Perdeu o caminho? <em>Vamos recomeçar.</em></h1>
+        <p class="resume-intro">O endereço que tentou abrir não existe ou foi alterado.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="/">Voltar à página inicial <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-outline-light" href="/en/">English version <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
