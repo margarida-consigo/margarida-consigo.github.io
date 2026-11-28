@@ -1,0 +1,11 @@
+---
+const { number, label, sideNote, titleId, description } = Astro.props;
+---
+<div class="section-topline">
+  <p class="eyebrow"><span>{number}</span> / {label}</p>
+  <span class="side-note">{sideNote}</span>
+</div>
+<div class="section-heading-row">
+  <h2 id={titleId}><slot /></h2>
+  <p>{description}</p>
+</div>
