@@ -1,0 +1,14 @@
+---
+const { locale = 'pt' } = Astro.props;
+const label = locale === 'en' ? 'Back to top' : 'Voltar ao topo';
+---
+<button
+  id="floating-back-to-top"
+  class="floating-back-to-top"
+  type="button"
+  aria-label={label}
+  title={label}
+  hidden
+>
+  <span aria-hidden="true">↑</span>
+</button>
