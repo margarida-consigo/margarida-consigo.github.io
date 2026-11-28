@@ -21,6 +21,11 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Verificar preservação do design e conteúdo
         run: npm run check:source
+      - name: Verificar sintaxe dos módulos
+        run: |
+          node --check src/scripts/site.js
+          node --check src/scripts/navigation.js
+          node --check src/scripts/contact.js
       - name: Compilar Astro
         run: npm run build
       - name: Testar artefactos estáticos
@@ -28,7 +33,13 @@ jobs:
           test -s dist/index.html
           test -s dist/curriculo/index.html
           test -s dist/assets/logo-horizontal.png
-          test -s dist/ajuste-mobile-v2-2.css
+          test -d dist/_astro
+          find dist/_astro -type f -name '*.css' | grep -q .
+          test ! -e dist/styles.css
+          test ! -e dist/refinamentos-v2-1.css
+          test ! -e dist/ajuste-mobile-v2-2.css
+          test ! -e dist/script.js
+          grep -q "Uma marca pessoal. Diferentes oportunidades." dist/index.html
           grep -q "Lar Magnólia" dist/index.html
           grep -q "Lar Magnólia" dist/curriculo/index.html
           grep -q "Gestão Integrada de Recursos Humanos" dist/curriculo/index.html
