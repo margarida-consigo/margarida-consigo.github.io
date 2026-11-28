@@ -58,6 +58,7 @@ const checks = [
   [cvData.includes('Gestão Integrada de Recursos Humanos') && cvDataEn.includes('Integrated Human Resources Management'), 'Training accurately translated'],
   [!/(?:\+351\s*)?9\d{8}\b/.test(readAll('src/components/CurriculoEn.astro','src/pages/en/resume.astro','src/data/resume.en.ts')) && !/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i.test(readAll('src/components/CurriculoEn.astro','src/pages/en/resume.astro','src/data/resume.en.ts')), 'No private CV contact data published'],
   [footer.includes('<BrandImage') && footer.includes('paths[locale].home'), 'Shared footer goes to localized homepage'],
+  [footer.includes('mailto:margarida.consigo@gmail.com'), 'Email contact available on every page footer'],
   [!footer.includes('class="back-top"') && !footer.includes('href="#topo"'), 'Old footer arrow removed'],
   [layout.includes('<BackToTop locale={locale} />') && layout.includes("import '../styles/back-to-top.css'"), 'Shared floating button rendered once from base layout'],
   [backToTop.includes('id="floating-back-to-top"') && backToTop.includes('type="button"') && backToTop.includes('hidden') && backToTop.includes("'Back to top'") && backToTop.includes("'Voltar ao topo'"), 'Accessible localized PT/EN control initially hidden'],
