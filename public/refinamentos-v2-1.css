@@ -176,3 +176,8 @@ body { font-size:15px; line-height:1.72; }
  html { scroll-behavior:auto; }
  .primary-nav a:not(.nav-cta)::after,.inline-action { transition:none; }
 }
+
+/* Sinalizar a rota de currículo sem alterar a navegação já aprovada. */
+.primary-nav a[aria-current="page"] { color:#edc791; }
+.primary-nav a[aria-current="page"]::after { right:0; }
+@media (max-width:920px) { .primary-nav a[aria-current="page"] { color:var(--wine); font-weight:700; } }
