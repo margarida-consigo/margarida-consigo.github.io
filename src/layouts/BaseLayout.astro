@@ -2,15 +2,17 @@
 import '../styles/site.css';
 import '../styles/header-logo.css';
 import '../styles/back-to-top.css';
+import '../styles/contact-accessibility.css';
 import BackToTop from '../components/BackToTop.astro';
 import { paths } from '../i18n/routes';
 const {
   locale = 'pt',
   page = 'home',
-  title = locale === 'en' ? 'Isabel Carvalho | Professional Profile' : 'Isabel Carvalho | Soluções & Relações Comerciais',
+  isNotFound = false,
+  title = locale === 'en' ? 'Isabel Carvalho | Professional Profile' : 'Isabel Carvalho | Percurso profissional',
   description = locale === 'en'
-    ? 'Isabel Carvalho — professional profile, experience, training and portfolio in progress.'
-    : 'Isabel Carvalho — apresentação profissional, experiência, formação e portefólio em desenvolvimento.'
+    ? 'Explore Isabel Carvalho’s professional background, education and training. Contact by email.'
+    : 'Conheça o percurso, a experiência e a formação de Isabel Carvalho. Contacto profissional por e-mail.'
 } = Astro.props;
 const base = Astro.site ?? new URL('https://margarida-consigo.github.io');
 const canonical = new URL(paths[locale][page], base).href;
@@ -26,14 +28,18 @@ const enUrl = new URL(paths.en[page], base).href;
   <meta name="robots" content="noindex,follow" />
   <meta name="description" content={description} />
   <meta name="generator" content="Astro" />
-  <link rel="canonical" href={canonical} />
-  <link rel="alternate" hreflang="pt-PT" href={ptUrl} />
-  <link rel="alternate" hreflang="en" href={enUrl} />
-  <link rel="alternate" hreflang="x-default" href={ptUrl} />
+  {!isNotFound && (
+    <>
+      <link rel="canonical" href={canonical} />
+      <link rel="alternate" hreflang="pt-PT" href={ptUrl} />
+      <link rel="alternate" hreflang="en" href={enUrl} />
+      <link rel="alternate" hreflang="x-default" href={ptUrl} />
+    </>
+  )}
   <meta property="og:type" content="website" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
-  <meta property="og:url" content={canonical} />
+  {!isNotFound && <meta property="og:url" content={canonical} />}
   <meta property="og:locale" content={locale === 'en' ? 'en_GB' : 'pt_PT'} />
   <title>{title}</title>
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
