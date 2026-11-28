@@ -1,12 +1,12 @@
 ---
 import BrandImage from './BrandImage.astro';
 import { paths } from '../i18n/routes';
-const { page = 'home', locale = 'pt' } = Astro.props;
+const { page = 'home', locale = 'pt', sectionLinksToHome = false } = Astro.props;
 const en = locale === 'en';
 const home = paths[locale].home;
 const resume = paths[locale].resume;
 const isHome = page === 'home';
-const fragment = (id) => isHome ? `#${id}` : `${home}#${id}`;
+const fragment = (id) => isHome && !sectionLinksToHome ? `#${id}` : `${home}#${id}`;
 ---
 <header class="site-header" id="topo">
   <div class="container header-inner">
