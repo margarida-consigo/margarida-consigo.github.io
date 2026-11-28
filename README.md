@@ -117,3 +117,12 @@ O bloco de contacto foi simplificado, preservando a Boutique Relacional 2.3:
 - Removidos os três botões redundantes de motivos de contacto e os textos de instruções repetidos; mantém-se o endereço no rodapé, como acesso global independente.
 - O comportamento de copiar continua a ser local, sem recolha ou envio de dados, com feedback acessível.
 - A versão inglesa acompanha a mesma estrutura, com estilos responsivos e navegação por teclado.
+
+## Cartão IC — revisão e consolidação
+
+- Foram retirados **apenas os rótulos superiores «Isabel Carvalho» / «Identidade»** do cartão decorativo do hero, em português e inglês.
+- O monograma dourado original, a frase inferior, a nota de conexões, as proporções dos cartões, as cores e o tratamento do mobile foram preservados.
+- A estrutura gráfica comum reside em `src/components/HeroArtwork.astro`; `Hero.astro` e `HeroEn.astro` reutilizam-na, para evitar alterações desencontradas nas línguas.
+- O topo do cartão mantém um pequeno espaço reservado no CSS (`src/styles/header-logo.css`) para não deslocar o monograma.
+- A ilustração tem agora uma descrição acessível. O seletor de idioma é identificado como grupo e o menu mobile devolve o foco ao botão ao fechar por Escape.
+- Os testes de fonte e compilação cobrem a remoção de rótulos, a imagem da marca e a composição em PT/EN.
