@@ -1,0 +1,41 @@
+/* Floating scroll-to-top control, shared by PT/EN home and resume routes. */
+.floating-back-to-top {
+  position: fixed;
+  z-index: 40;
+  right: max(18px, calc(18px + env(safe-area-inset-right, 0px)));
+  bottom: max(20px, calc(20px + env(safe-area-inset-bottom, 0px)));
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #D4A353;
+  border-radius: 5px;
+  background: #461723;
+  color: #FFFFFF;
+  box-shadow: 0 7px 22px rgb(34 11 19 / 28%);
+  font-family: inherit;
+  font-size: 23px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color .18s ease, box-shadow .18s ease;
+}
+
+.floating-back-to-top[hidden] { display: none !important; }
+.floating-back-to-top:hover { background: #5A1F2B; box-shadow: 0 9px 24px rgb(34 11 19 / 34%); }
+.floating-back-to-top:focus-visible { outline: 3px solid #D4A353; outline-offset: 3px; }
+
+@media (max-width: 620px) {
+  .floating-back-to-top {
+    right: max(14px, calc(14px + env(safe-area-inset-right, 0px)));
+    bottom: max(16px, calc(16px + env(safe-area-inset-bottom, 0px)));
+    width: 45px;
+    height: 45px;
+  }
+  /* The footer no longer needs a two-column slot for the old arrow. */
+  .site-footer .footer-content { display: flex; flex-direction: column; align-items: flex-start; }
+  .site-footer .footer-content > div { margin: 0; text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-back-to-top { transition: none; }
+}
