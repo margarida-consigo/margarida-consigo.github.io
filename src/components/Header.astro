@@ -1,22 +1,32 @@
 ---
 import BrandImage from './BrandImage.astro';
-const { page = 'home' } = Astro.props;
+import { paths } from '../i18n/routes';
+const { page = 'home', locale = 'pt' } = Astro.props;
+const en = locale === 'en';
+const home = paths[locale].home;
+const resume = paths[locale].resume;
 const isHome = page === 'home';
+const fragment = (id) => isHome ? `#${id}` : `${home}#${id}`;
 ---
 <header class="site-header" id="topo">
   <div class="container header-inner">
-    <a class="brand" href={isHome ? '#inicio' : '/'} aria-label="Isabel Carvalho — início">
-      <BrandImage />
+    <a class="brand" href={home} aria-label={en ? 'Isabel Carvalho — home' : 'Isabel Carvalho — início'}>
+      <BrandImage variant="color" />
     </a>
-    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label={en ? 'Open menu' : 'Abrir menu'}>
       <span></span><span></span><span></span>
     </button>
-    <nav class="primary-nav" id="menu-principal" aria-label="Navegação principal">
-      <a href={isHome ? '#sobre' : '/#sobre'}>A Isabel</a>
-      <a href={isHome ? '#abordagem' : '/#abordagem'}>Como trabalho</a>
-      <a href={isHome ? '#portfolio' : '/#portfolio'}>Projetos</a>
-      <a href="/curriculo/" aria-current={isHome ? undefined : 'page'}>Currículo</a>
-      <a href={isHome ? '#contacto' : '/#contacto'} class="nav-cta">Falar com a Isabel <span aria-hidden="true">↗</span></a>
+    <nav class="primary-nav" id="menu-principal" aria-label={en ? 'Main navigation' : 'Navegação principal'}>
+      <a href={fragment('sobre')}>{en ? 'About Isabel' : 'A Isabel'}</a>
+      <a href={fragment('abordagem')}>{en ? 'Approach' : 'Como trabalho'}</a>
+      <a href={fragment('portfolio')}>{en ? 'Portfolio' : 'Projetos'}</a>
+      <a href={resume} aria-current={isHome ? undefined : 'page'}>{en ? 'Resume' : 'Currículo'}</a>
+      <a href={fragment('contacto')} class="nav-cta">{en ? 'Get in touch' : 'Falar com a Isabel'} <span aria-hidden="true">↗</span></a>
+      <span class="locale-switch" aria-label={en ? 'Choose language' : 'Escolher idioma'}>
+        <a href={paths.pt[page]} lang="pt-PT" hreflang="pt-PT" aria-current={!en ? 'true' : undefined} aria-label="Português">PT</a>
+        <span class="locale-separator" aria-hidden="true">/</span>
+        <a href={paths.en[page]} lang="en" hreflang="en" aria-current={en ? 'true' : undefined} aria-label="English">EN</a>
+      </span>
     </nav>
   </div>
 </header>
