@@ -89,3 +89,12 @@ A identidade profissional oficial permanece em português no ficheiro gráfico d
 - A assinatura duplicada com o nome foi retirada da secção «Quem Sou» nas versões PT e EN.
 - No cartão visual português, «Proximidade. Confiança. Propósito.» passa a ocupar duas linhas, no espaço à esquerda da nota sobreposta. O cartão inglês foi mantido.
 - Mantém-se o comportamento de ocultar a composição gráfica em mobile, bem como a frase «Uma marca pessoal. Diferentes oportunidades.» abaixo dos botões.
+
+## Botão «Voltar ao topo»
+
+O website utiliza o componente global `src/components/BackToTop.astro` em todas as rotas PT e EN. A seta foi removida do rodapé.
+
+- Depois de o visitante percorrer parte da página, surge uma seta discreta no canto inferior direito, com posição fixa e margem de segurança para ecrãs móveis.
+- O clique executa `window.scrollTo({top: 0})`, com transição suave; a preferência de movimento reduzido é respeitada.
+- O elemento só entra na navegação por teclado quando está visível, tem etiqueta acessível localizada e funciona tanto na homepage como nas páginas de currículo.
+- Estilos: `src/styles/back-to-top.css`. Comportamento: `src/scripts/back-to-top.js`.
