@@ -1,14 +1,35 @@
-/* Approved color logo on a discreet cream plaque, dark footer remains unchanged. */
+/* Transparent brand for the burgundy header: original gold monogram and
+   gold underline; exact original letter outlines in white for contrast.
+   No background, cartouche, redraw or raster modification. */
 .site-header .brand {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: var(--cream);
-  padding: 8px 11px;
-  border-radius: 3px;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
   flex: 0 0 auto;
 }
-.site-header .brand img { width: 220px; max-width: 100%; height: auto; }
+.site-header .brand-color-lockup {
+  position: relative;
+  display: block;
+  width: 220px;
+  max-width: 100%;
+  aspect-ratio: 2200 / 512;
+}
+.site-header .brand .brand-color-lockup img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.site-header .brand .brand-contrast-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  filter: brightness(0) invert(1);
+  /* Clip only name and subtitle. Keep gold monogram, divider and underline. */
+  clip-path: inset(0 0 27% 38%);
+}
 .primary-nav .locale-switch {
   display: inline-flex;
   align-items: center;
@@ -27,19 +48,18 @@
 .primary-nav .locale-switch a[aria-current="true"]::after { display: none; }
 .primary-nav .locale-switch .locale-separator { opacity: .5; font-weight: 400; }
 @media (max-width: 1150px) {
-  .site-header .brand img { width: 196px; }
+  .site-header .brand-color-lockup { width: 196px; }
   .primary-nav { gap: 17px; }
 }
 @media (max-width: 920px) {
-  .site-header .brand img { width: 186px; }
+  .site-header .brand-color-lockup { width: 186px; }
   .primary-nav .locale-switch { justify-content: center; padding: 11px 0 2px; }
 }
 @media (max-width: 620px) {
-  .site-header .brand { padding: 7px 8px; }
-  .site-header .brand img { width: 174px; }
+  .site-header .brand-color-lockup { width: 174px; }
 }
 @media (max-width: 365px) {
-  .site-header .brand img { width: 152px; }
+  .site-header .brand-color-lockup { width: 152px; }
 }
 
 /* Allow translated hero text to wrap without cropping the approved artwork. */
