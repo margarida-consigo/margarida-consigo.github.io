@@ -13,6 +13,8 @@ const fullCvEn = read('src/pages/en/resume.astro');
 const enHome = read('src/pages/en/index.astro');
 const mobile = read('src/styles/site.css');
 const logoCss = read('src/styles/header-logo.css');
+const aboutPt = read('src/components/Sobre.astro');
+const aboutEn = read('src/components/SobreEn.astro');
 const layout = read('src/layouts/BaseLayout.astro');
 const script = read('src/scripts/site.js');
 const navigation = read('src/scripts/navigation.js');
@@ -29,9 +31,12 @@ const checks = [
   [hero.includes('Uma marca pessoal. Diferentes oportunidades.'), 'Portuguese hero statement preserved'],
   [heroEn.includes('One personal brand. Different opportunities.'), 'English statement available'],
   [mobile.includes('.hero-art { display: none !important; }'), 'Mobile hero visual remains hidden'],
-  [logoCss.includes('background: var(--cream)') && logoCss.includes('.site-header .brand img'), 'Discreet cream plaque for header logo'],
+  [logoCss.includes('background: transparent;') && !logoCss.includes('background: var(--cream)') && logoCss.includes('.brand-contrast-layer'), 'Transparent header without a cream plaque and with readable lettering'],
   [brand.includes('/assets/logo-horizontal.png') && brand.includes('/assets/logo-branco.png'), 'High-resolution color header logo and white footer logo'],
   [header.includes('variant="color"') && !footer.includes('variant="color"'), 'Color logo only in header'],
+  [brand.includes('brand-color-lockup') && brand.includes('brand-contrast-layer'), 'Original colour artwork with a white lettering overlay'],
+  [!aboutPt.includes('class="signature-block"') && !aboutEn.includes('class="signature-block"'), 'Redundant About signature removed in both locales'],
+  [hero.includes('Proximidade. Confiança.<br />Propósito.') && logoCss.includes('.hero:not(.hero-en) .paper-bottom'), 'Portuguese paper wording fully shown in two lines'],
   [routes.includes("home: '/en/'") && routes.includes("resume: '/en/resume/'") && routes.includes("home: '/'") && routes.includes("resume: '/curriculo/'"), 'Four localized URL paths'],
   [header.includes('paths.en[page]') && header.includes('paths.pt[page]'), 'Equivalent language-switch destinations'],
   [header.includes('const fragment') && header.includes("href={fragment('portfolio')}"), 'Cross-page menu links remain localized'],
