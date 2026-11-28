@@ -80,6 +80,15 @@ jobs:
           grep -q "Lar Magnólia" dist/en/resume/index.html
           grep -q "Integrated Human Resources Management" dist/en/resume/index.html
           grep -q "One personal brand. Different opportunities." dist/en/index.html
+          grep -q 'class="paper-top"' dist/index.html
+          grep -q 'class="paper-top"' dist/en/index.html
+          grep -q 'src="/assets/monograma.png"' dist/index.html
+          grep -q 'src="/assets/monograma.png"' dist/en/index.html
+          grep -q 'Proximidade. Confiança.' dist/index.html
+          grep -q 'good connection.' dist/en/index.html
+          if grep -q '<span>ISABEL CARVALHO</span>' dist/index.html; then exit 1; fi
+          if grep -q '<span>IDENTIDADE</span>' dist/index.html; then exit 1; fi
+          if grep -q '<span>IDENTITY</span>' dist/en/index.html; then exit 1; fi
           grep -q "/en/resume/" dist/en/index.html
           grep -q 'hreflang="en"' dist/index.html
           grep -q 'hreflang="pt-PT"' dist/en/index.html
