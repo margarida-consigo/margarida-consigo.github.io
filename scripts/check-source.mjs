@@ -48,7 +48,7 @@ const checks = [
   [hero.includes('Proximidade. Confiança.<br />Propósito.') && logoCss.includes('.hero:not(.hero-en) .paper-bottom'), 'Portuguese paper wording fully shown in two lines'],
   [routes.includes("home: '/en/'") && routes.includes("resume: '/en/resume/'") && routes.includes("home: '/'") && routes.includes("resume: '/curriculo/'"), 'Four localized URL paths'],
   [header.includes('paths.en[page]') && header.includes('paths.pt[page]'), 'Equivalent language-switch destinations'],
-  [header.includes('const fragment') && header.includes("href={fragment('portfolio')}"), 'Cross-page menu links remain localized'],
+  [header.includes('const fragment') && header.includes("href={fragment('sobre')}") && header.includes("href={fragment('contacto')}"), 'Cross-page About and Contact links remain localized'],
   [layout.includes("lang={locale === 'en' ? 'en' : 'pt-PT'}") && layout.includes('hreflang="x-default"'), 'HTML language and reciprocal alternates'],
   [layout.includes('href={canonical}') && layout.includes('noindex,follow'), 'Localized canonicals and index policy maintained'],
   [fullCv.includes('page="resume"') && fullCvEn.includes('page="resume"') && fullCvEn.includes('locale="en"'), 'Correct resume metadata on both languages'],
