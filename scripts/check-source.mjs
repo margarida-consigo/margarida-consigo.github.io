@@ -18,7 +18,7 @@ const checks = [
   [fullCv.includes('cvSections.map') && fullCv.includes('resume-entries'), 'Página detalhada usa a mesma fonte curricular'],
   [cvData.includes('Lar Magnólia') && cvData.includes('09/2017 – 05/2020'), 'Experiência documentada'],
   [cvData.includes('Gestão Integrada de Recursos Humanos') && cvData.includes('Centro Educacional de Lisboa'), 'Formações documentadas'],
-  [!/(?:\\+351\\s*)?9\\d{8}\\b/.test(cvData + fullCv + homeCv) && !/[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,}/i.test(cvData + fullCv + homeCv), 'Não publicar contactos do PDF por omissão'],
+  [!/(?:\+351\s*)?9\d{8}\b/.test(cvData + fullCv + homeCv) && !/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i.test(cvData + fullCv + homeCv), 'Não publicar contactos do PDF por omissão'],
   [footer.includes('href="/"') && footer.includes('src="/assets/'), 'Rodapé funciona na subpágina'],
   [layout.includes('noindex,follow') && layout.includes('Astro.url.pathname'), 'Metadados e canonical próprios de cada página'],
 ];
