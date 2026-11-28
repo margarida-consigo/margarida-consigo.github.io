@@ -1,40 +1,35 @@
+---
+const email = 'margarida.consigo@gmail.com';
+const mailto = (subject) => `mailto:${email}?subject=${encodeURIComponent(subject)}`;
+---
 <section class="section contact-section" id="contacto" aria-labelledby="contact-heading">
   <div class="container contact-layout">
     <div class="contact-left">
-      <p class="eyebrow"><span>06</span> / CONTACT</p>
+      <p class="eyebrow"><span>05</span> / CONTACT</p>
       <h2 id="contact-heading">Every connection<br />has <em>a beginning.</em></h2>
-      <p>Whether it's a business opportunity, a career prospect or a partnership, this space helps organise a first introduction.</p>
-      <div class="contact-intents" aria-label="Choose a reason for contacting">
-        <a href="#contacto" data-contact-type="Business enquiry">Clients</a>
-        <a href="#contacto" data-contact-type="Career opportunity">Recruitment</a>
-        <a href="#contacto" data-contact-type="Partnership">Partnerships</a>
+      <p>For career opportunities, potential partnerships or business enquiries, you can contact Isabel directly by email.</p>
+      <div class="contact-intents" aria-label="Reasons for getting in touch">
+        <a href={mailto('Website enquiry — Business')}>Clients</a>
+        <a href={mailto('Website enquiry — Career opportunity')}>Recruitment</a>
+        <a href={mailto('Website enquiry — Partnership')}>Partnerships</a>
       </div>
       <div class="contact-separator"></div>
-      <div class="contact-channel"><span class="channel-icon" aria-hidden="true">↗</span><div><strong>Professional contact channels</strong><small>Email, WhatsApp and LinkedIn will be enabled once contact details are confirmed.</small></div></div>
-    </div>
-    <div class="contact-card">
-      <div class="contact-card-top"><span>PREPARE A MESSAGE</span><span aria-hidden="true">✦</span></div>
-      <h3>How can we begin?</h3>
-      <p>Select a topic and prepare a message. This form does not transmit any information.</p>
-      <form id="contact-form">
-        <label for="tipo-contacto">I'd like to discuss</label>
-        <select id="tipo-contacto" name="tipo" required>
-          <option value="Business enquiry">A business enquiry</option>
-          <option value="Career opportunity">A career opportunity</option>
-          <option value="Partnership">A potential partnership</option>
-          <option value="Other topic">Something else</option>
-        </select>
-        <label for="mensagem">Your message <span>(optional)</span></label>
-        <textarea id="mensagem" name="mensagem" rows="4" maxlength="800" placeholder="Briefly tell me what's on your mind..."></textarea>
-        <button class="btn btn-gold btn-full" type="submit">Prepare message <span aria-hidden="true">↗</span></button>
-      </form>
-      <div class="contact-form-note" role="note"><span aria-hidden="true">ⓘ</span> No data is sent. A message is generated for you to copy.</div>
-      <div class="message-result" id="message-result" hidden aria-live="polite">
-        <strong>Message prepared</strong>
-        <p id="message-preview"></p>
-        <button class="copy-button" id="copy-message" type="button">Copy message</button>
-        <span class="copy-feedback" id="copy-feedback" role="status"></span>
+      <div class="contact-channel">
+        <span class="channel-icon" aria-hidden="true">@</span>
+        <div><strong>Professional email</strong><a href={`mailto:${email}`}>{email}</a></div>
       </div>
+    </div>
+    <div class="contact-card contact-card--email">
+      <div class="contact-card-top"><span>DIRECT CONTACT</span><span aria-hidden="true">✦</span></div>
+      <h3>Send an email.</h3>
+      <p>Choose a relevant topic or write directly to the professional email address.</p>
+      <p class="contact-email-address"><a href={`mailto:${email}`}>{email}</a></p>
+      <div class="contact-email-actions">
+        <a class="btn btn-gold" href={mailto('Website enquiry — Isabel Carvalho')}>Write an email <span aria-hidden="true">↗</span></a>
+        <button type="button" class="contact-copy-email" data-copy-email={email}>Copy address</button>
+      </div>
+      <p class="contact-form-note"><span aria-hidden="true">ⓘ</span> This opens the visitor's email application. The website does not send or store messages.</p>
+      <p id="copy-email-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
     </div>
   </div>
 </section>
