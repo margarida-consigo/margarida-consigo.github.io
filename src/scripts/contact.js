@@ -1,5 +1,6 @@
 /** Preparação local de mensagens: não envia, guarda nem transmite dados. */
 export function initContact() {
+  const en = document.documentElement.lang.startsWith('en');
   const type = document.getElementById('tipo-contacto');
   const intents = document.querySelectorAll('[data-contact-type]');
   const choices = document.querySelectorAll('.contact-intents [data-contact-type]');
@@ -25,8 +26,9 @@ export function initContact() {
     event.preventDefault();
     const reason = type.value;
     const input = document.getElementById('mensagem').value.trim();
-    preview.textContent = `Olá, Isabel Carvalho.\n\nGostaria de entrar em contacto sobre: ${reason}.`
-      + (input ? `\n\n${input}` : '') + '\n\nCom os melhores cumprimentos,';
+    preview.textContent = en
+      ? `Hello, Isabel Carvalho.\n\nI would like to get in touch about: ${reason}.` + (input ? `\n\n${input}` : '') + '\n\nKind regards,'
+      : `Olá, Isabel Carvalho.\n\nGostaria de entrar em contacto sobre: ${reason}.` + (input ? `\n\n${input}` : '') + '\n\nCom os melhores cumprimentos,';
     result.hidden = false;
     copyFeedback.textContent = '';
     result.scrollIntoView({
@@ -50,9 +52,9 @@ export function initContact() {
         input.remove();
         if (!ok) throw new Error('Cópia não permitida');
       }
-      copyFeedback.textContent = 'Mensagem copiada. Nenhum dado foi enviado.';
+      copyFeedback.textContent = en ? 'Message copied. No data has been sent.' : 'Mensagem copiada. Nenhum dado foi enviado.';
     } catch {
-      copyFeedback.textContent = 'A cópia automática não está disponível. Selecione e copie o texto acima.';
+      copyFeedback.textContent = en ? 'Automatic copying is unavailable. Select and copy the message above.' : 'A cópia automática não está disponível. Selecione e copie o texto acima.';
     }
   });
 }
