@@ -26,9 +26,13 @@ jobs:
       - name: Testar artefactos estáticos
         run: |
           test -s dist/index.html
+          test -s dist/curriculo/index.html
           test -s dist/assets/logo-horizontal.png
           test -s dist/ajuste-mobile-v2-2.css
           grep -q "Lar Magnólia" dist/index.html
+          grep -q "Lar Magnólia" dist/curriculo/index.html
+          grep -q "Gestão Integrada de Recursos Humanos" dist/curriculo/index.html
+          grep -q "/curriculo/" dist/index.html
           if grep -q "Conheça o percurso, descubra possibilidades de colaboração" dist/index.html; then exit 1; fi
       - name: Carregar build para validação
         if: github.event_name == 'pull_request'
