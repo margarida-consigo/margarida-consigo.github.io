@@ -1,0 +1,43 @@
+/* Approved color logo on a discreet cream plaque, dark footer remains unchanged. */
+.site-header .brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cream);
+  padding: 8px 11px;
+  border-radius: 3px;
+  flex: 0 0 auto;
+}
+.site-header .brand img { width: 220px; max-width: 100%; height: auto; }
+.primary-nav .locale-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 0;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .05em;
+}
+.primary-nav .locale-switch a {
+  color: #E8D5D4;
+  padding: 6px 2px;
+}
+.primary-nav .locale-switch a[aria-current="true"] { color: #E9BF83; }
+.primary-nav .locale-switch a[aria-current="true"]::after { display: none; }
+.primary-nav .locale-switch .locale-separator { opacity: .5; font-weight: 400; }
+@media (max-width: 1150px) {
+  .site-header .brand img { width: 196px; }
+  .primary-nav { gap: 17px; }
+}
+@media (max-width: 920px) {
+  .site-header .brand img { width: 186px; }
+  .primary-nav .locale-switch { justify-content: center; padding: 11px 0 2px; }
+}
+@media (max-width: 620px) {
+  .site-header .brand { padding: 7px 8px; }
+  .site-header .brand img { width: 174px; }
+}
+@media (max-width: 365px) {
+  .site-header .brand img { width: 152px; }
+}
