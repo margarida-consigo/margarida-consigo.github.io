@@ -81,3 +81,11 @@ O formulário continua sem envio, armazenamento ou análise de dados. Não foram
 ## Revisão futura
 
 A identidade profissional oficial permanece em português no ficheiro gráfico do logótipo. A versão inglesa traduz o conteúdo editorial, sem modificar os elementos gráficos aprovados. Os contactos e trabalhos de terceiros só devem ser divulgados depois de autorizados.
+
+## Refinamentos de apresentação (cabeçalho e hero PT)
+
+- O logótipo do cabeçalho já **não tem cartela creme**: utiliza o PNG colorido original, transparente, e uma sobreposição do mesmo traçado em branco apenas para nome/subtítulo, de forma a garantir contraste sobre o bordô. O monograma e o remate mantêm-se dourados. Não há redesenho, filtros arbitrários na arte-base ou fundo incorporado.
+- No rodapé mantém-se o ficheiro branco do kit.
+- A assinatura duplicada com o nome foi retirada da secção «Quem Sou» nas versões PT e EN.
+- No cartão visual português, «Proximidade. Confiança. Propósito.» passa a ocupar duas linhas, no espaço à esquerda da nota sobreposta. O cartão inglês foi mantido.
+- Mantém-se o comportamento de ocultar a composição gráfica em mobile, bem como a frase «Uma marca pessoal. Diferentes oportunidades.» abaixo dos botões.
