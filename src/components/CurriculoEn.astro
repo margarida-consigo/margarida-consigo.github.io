@@ -1,0 +1,36 @@
+---
+import { resumeSections } from '../data/resume.en';
+const experience = resumeSections[0].entries[0];
+const schooling = resumeSections[1].entries[0];
+const additionalCount = resumeSections[2].entries.length;
+const modularCount = resumeSections[3].entries.length;
+---
+<section class="section cv-section" id="curriculo" aria-labelledby="cv-heading">
+  <div class="container cv-layout">
+    <div class="cv-sidebar">
+      <p class="eyebrow"><span>05</span> / BACKGROUND</p>
+      <h2 id="cv-heading">The essentials,<br /><em>at a glance.</em></h2>
+      <p>A concise summary of documented professional experience and training. Visit the dedicated resume page for details.</p>
+      <div class="cv-badge"><span>IC</span><small>Experience documented through 2020<br />Training listed through 2023</small></div>
+      <a class="inline-action cv-cta" href="/en/resume/">View full resume <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="cv-list">
+      <article class="cv-item">
+        <span class="cv-icon" aria-hidden="true">✦</span>
+        <div><div class="cv-label">01 / EXPERIENCE</div><h3>{experience.title} — {experience.organization}</h3><p>Care and support for dependent and partially dependent individuals.</p></div>
+        <span class="cv-meta">{experience.period}</span>
+      </article>
+      <article class="cv-item">
+        <span class="cv-icon" aria-hidden="true">◇</span>
+        <div><div class="cv-label">02 / EDUCATION</div><h3>{schooling.title} — {schooling.organization}</h3><p>Education as listed in the supplied CV.</p></div>
+        <span class="cv-meta">{schooling.period}</span>
+      </article>
+      <article class="cv-item">
+        <span class="cv-icon" aria-hidden="true">✳</span>
+        <div><div class="cv-label">03 / TRAINING</div><h3>Additional and modular training</h3><p>{additionalCount} courses in 2023 and {modularCount} modules in 2021, described on the full resume page.</p></div>
+        <span class="cv-meta">2021–2023</span>
+      </article>
+      <div class="cv-footnote"><span aria-hidden="true">ⓘ</span><p>Only information from the supplied CV is included. Any subsequent professional experience still needs to be confirmed.</p></div>
+    </div>
+  </div>
+</section>
