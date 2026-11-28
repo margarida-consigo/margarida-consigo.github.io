@@ -1,34 +1,21 @@
 ---
 const email = 'margarida.consigo@gmail.com';
-const mailto = (subject) => `mailto:${email}?subject=${encodeURIComponent(subject)}`;
+const mailto = `mailto:${email}?subject=${encodeURIComponent('Contacto pelo website — Isabel Carvalho')}`;
 ---
 <section class="section contact-section" id="contacto" aria-labelledby="contact-heading">
   <div class="container contact-layout">
     <div class="contact-left">
       <p class="eyebrow"><span>05</span> / CONTACTO</p>
       <h2 id="contact-heading">Uma conversa pode<br />ser o <em>começo.</em></h2>
-      <p>Para oportunidades profissionais, possíveis parcerias ou questões comerciais, pode contactar a Isabel diretamente por e-mail.</p>
-      <div class="contact-intents" aria-label="Motivos de contacto">
-        <a href={mailto('Contacto pelo website — Consulta comercial')}>Clientes</a>
-        <a href={mailto('Contacto pelo website — Oportunidade profissional')}>Recrutamento</a>
-        <a href={mailto('Contacto pelo website — Parceria')}>Parcerias</a>
-      </div>
-      <div class="contact-separator"></div>
-      <div class="contact-channel">
-        <span class="channel-icon" aria-hidden="true">@</span>
-        <div><strong>Contacto profissional</strong><a href={`mailto:${email}`}>{email}</a></div>
-      </div>
+      <p>Para oportunidades profissionais, parcerias ou outras questões, estou disponível por e-mail.</p>
     </div>
-    <div class="contact-card contact-card--email">
-      <div class="contact-card-top"><span>CONTACTO DIRETO</span><span aria-hidden="true">✦</span></div>
-      <h3>Envie um e-mail.</h3>
-      <p>Escolha o assunto pretendido ou escreva diretamente para o endereço profissional.</p>
-      <p class="contact-email-address"><a href={`mailto:${email}`}>{email}</a></p>
-      <div class="contact-email-actions">
-        <a class="btn btn-gold" href={mailto('Contacto pelo website — Isabel Carvalho')}>Escrever e-mail <span aria-hidden="true">↗</span></a>
+    <div class="contact-card contact-card--minimal">
+      <p class="contact-mini-label">E-MAIL PROFISSIONAL</p>
+      <a class="contact-primary-email" href={mailto}>{email}</a>
+      <div class="contact-quick-actions">
+        <a class="btn btn-gold" href={mailto}>Enviar e-mail <span aria-hidden="true">↗</span></a>
         <button type="button" class="contact-copy-email" data-copy-email={email}>Copiar endereço</button>
       </div>
-      <p class="contact-form-note"><span aria-hidden="true">ⓘ</span> Esta opção abre a aplicação de e-mail do visitante. O website não envia nem guarda mensagens.</p>
       <p id="copy-email-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
     </div>
   </div>
