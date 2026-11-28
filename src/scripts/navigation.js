@@ -3,12 +3,13 @@ export function initNavigation() {
   const toggle = document.getElementById('nav-toggle');
   const menu = document.getElementById('menu-principal');
   const mobile = window.matchMedia('(max-width: 920px)');
+  const en = document.documentElement.lang.startsWith('en');
 
   const setOpen = (open) => {
     if (!toggle || !menu) return;
     menu.classList.toggle('is-open', open);
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    toggle.setAttribute('aria-label', en ? (open ? 'Close menu' : 'Open menu') : (open ? 'Fechar menu' : 'Abrir menu'));
   };
 
   if (toggle && menu) {
