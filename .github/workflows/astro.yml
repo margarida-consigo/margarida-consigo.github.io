@@ -32,6 +32,8 @@ jobs:
         run: |
           test -s dist/index.html
           test -s dist/curriculo/index.html
+          test -s dist/en/index.html
+          test -s dist/en/resume/index.html
           test -s dist/assets/logo-horizontal.png
           test -d dist/_astro
           find dist/_astro -type f -name '*.css' | grep -q .
@@ -42,6 +44,15 @@ jobs:
           grep -q "Uma marca pessoal. Diferentes oportunidades." dist/index.html
           grep -q "Lar Magnólia" dist/index.html
           grep -q "Lar Magnólia" dist/curriculo/index.html
+          grep -q "Lar Magnólia" dist/en/resume/index.html
+          grep -q "Integrated Human Resources Management" dist/en/resume/index.html
+          grep -q "One personal brand. Different opportunities." dist/en/index.html
+          grep -q "/en/resume/" dist/en/index.html
+          grep -q 'hreflang="en"' dist/index.html
+          grep -q 'hreflang="pt-PT"' dist/en/index.html
+          grep -q '<html lang="en">' dist/en/index.html
+          grep -q 'logo-horizontal.png' dist/index.html
+          grep -q 'logo-branco.png' dist/curriculo/index.html
           grep -q "Gestão Integrada de Recursos Humanos" dist/curriculo/index.html
           grep -q "/curriculo/" dist/index.html
           if grep -q "Conheça o percurso, descubra possibilidades de colaboração" dist/index.html; then exit 1; fi
