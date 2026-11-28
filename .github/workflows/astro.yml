@@ -35,6 +35,22 @@ jobs:
           test -s dist/curriculo/index.html
           test -s dist/en/index.html
           test -s dist/en/resume/index.html
+          test -s dist/404.html
+          test -s dist/robots.txt
+          test -s dist/sitemap.xml
+          grep -q 'margarida.consigo@gmail.com' dist/index.html
+          grep -q 'margarida.consigo@gmail.com' dist/en/index.html
+          grep -q 'mailto:margarida.consigo@gmail.com' dist/curriculo/index.html
+          grep -q 'mailto:margarida.consigo@gmail.com' dist/en/resume/index.html
+          grep -q 'Página não encontrada' dist/404.html
+          grep -q 'https://margarida-consigo.github.io/en/resume/' dist/sitemap.xml
+          grep -q 'noindex,follow' dist/index.html
+          if grep -q 'id="contact-form"' dist/index.html; then exit 1; fi
+          if grep -q 'id="contact-form"' dist/en/index.html; then exit 1; fi
+          if grep -q 'href="#portfolio"' dist/index.html; then exit 1; fi
+          if grep -q 'href="#portfolio"' dist/en/index.html; then exit 1; fi
+          if grep -q 'ESPAÇO RESERVADO' dist/index.html; then exit 1; fi
+          if grep -q 'PLACEHOLDER' dist/en/index.html; then exit 1; fi
           grep -q 'id="floating-back-to-top"' dist/index.html
           grep -q 'id="floating-back-to-top"' dist/curriculo/index.html
           grep -q 'id="floating-back-to-top"' dist/en/index.html
