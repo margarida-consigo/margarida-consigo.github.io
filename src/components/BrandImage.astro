@@ -1,11 +1,12 @@
 ---
-const { loading = 'eager' } = Astro.props;
+const { loading = 'eager', variant = 'white' } = Astro.props;
+const colored = variant === 'color';
 ---
 <img
-  src="/assets/logo-branco.png"
+  src={colored ? '/assets/logo-horizontal.png' : '/assets/logo-branco.png'}
   alt="Isabel Carvalho — Soluções & Relações Comerciais"
-  width="703"
-  height="221"
+  width={colored ? 2200 : 703}
+  height={colored ? 512 : 221}
   loading={loading}
   decoding="async"
 />
