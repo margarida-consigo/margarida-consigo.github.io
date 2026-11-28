@@ -66,6 +66,10 @@
 .hero-en h1 { font-size:clamp(45px,4.7vw,70px); white-space:normal; }
 @media (max-width:620px) { .hero-en h1 { font-size:clamp(36px,8.5vw,49px); } }
 
+/* The labels have been removed from the paper; keep their original vertical
+   space so the approved monogram and bottom copy do not jump upwards. */
+.hero-art .paper-top { min-height: 11px; flex-shrink: 0; }
+
 /* Portuguese identity card: keep all three words visible in the paper area
    not covered by the overlapping note, without changing the English card. */
 .hero:not(.hero-en) .paper-bottom { align-items: flex-start; }
