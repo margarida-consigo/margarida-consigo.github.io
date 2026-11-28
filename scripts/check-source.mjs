@@ -1,20 +1,30 @@
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 const root = new URL('../', import.meta.url);
 const read = p => readFileSync(new URL(p, root), 'utf8');
 const hero = read('src/components/Hero.astro');
-const cv = read('src/components/Curriculo.astro');
-const page = read('src/pages/index.astro');
+const homeCv = read('src/components/Curriculo.astro');
+const cvData = read('src/data/curriculo.ts');
+const fullCv = read('src/pages/curriculo.astro');
+const header = read('src/components/Header.astro');
+const footer = read('src/components/Footer.astro');
 const mobile = read('public/ajuste-mobile-v2-2.css');
 const layout = read('src/layouts/BaseLayout.astro');
 const checks = [
-  [!hero.includes('Conheça o percurso, descubra possibilidades de colaboração e encontre o melhor ponto de partida para uma conversa.'), 'Frase removida'],
-  [hero.includes('Uma marca pessoal. Diferentes oportunidades.'), 'Mensagem mobile preservada'],
-  [mobile.includes('.hero-art { display: none !important; }'), 'Composição mobile oculta'],
-  [cv.includes('Lar Magnólia') && cv.includes('09/2017 – 05/2020'), 'Experiência do currículo'],
-  [cv.includes('Gestão Integrada de Recursos Humanos'), 'Formação modular'],
-  [!page.includes('923032890') && !cv.includes('carvalhoisabel14@gmail.com'), 'Contactos não publicados sem validação'],
-  [layout.includes('noindex,follow'), 'Pré-visualização ainda não indexável'],
+  [!hero.includes('Conheça o percurso, descubra possibilidades de colaboração e encontre o melhor ponto de partida para uma conversa.'), 'Frase anteriormente removida continua ausente'],
+  [hero.includes('Uma marca pessoal. Diferentes oportunidades.'), 'Mensagem da marca preservada no mobile'],
+  [mobile.includes('.hero-art { display: none !important; }'), 'Composição mobile permanece oculta'],
+  [hero.includes('href="/curriculo/"') && header.includes('href="/curriculo/"'), 'Navegação para o currículo independente'],
+  [homeCv.includes('href="/curriculo/"') && homeCv.includes('cvSections[0]'), 'Homepage apresenta só destaques da fonte comum'],
+  [fullCv.includes('cvSections.map') && fullCv.includes('resume-entries'), 'Página detalhada usa a mesma fonte curricular'],
+  [cvData.includes('Lar Magnólia') && cvData.includes('09/2017 – 05/2020'), 'Experiência documentada'],
+  [cvData.includes('Gestão Integrada de Recursos Humanos') && cvData.includes('Centro Educacional de Lisboa'), 'Formações documentadas'],
+  [!cvData.includes('923032890') && !fullCv.includes('carvalhoisabel14@gmail.com'), 'Não publicar contactos do PDF por omissão'],
+  [footer.includes('href="/"') && footer.includes('src="/assets/'), 'Rodapé funciona na subpágina'],
+  [layout.includes('noindex,follow') && layout.includes('Astro.url.pathname'), 'Metadados e canonical próprios de cada página'],
 ];
 let failures = 0;
-for (const [ok,description] of checks) {console.log(`${ok ? 'PASS' : 'FAIL'}: ${description}`); if (!ok) failures++}
+for (const [ok,description] of checks) {
+  console.log(`${ok ? 'PASS' : 'FAIL'}: ${description}`);
+  if(!ok) failures++;
+}
 if(failures) process.exitCode = 1;
