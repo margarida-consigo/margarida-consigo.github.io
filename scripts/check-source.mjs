@@ -20,7 +20,13 @@ const script = read('src/scripts/site.js');
 const navigation = read('src/scripts/navigation.js');
 const contact = read('src/scripts/contact.js');
 const headings = read('src/components/SectionHeading.astro');
-const portfolio = read('src/components/Portfolio.astro');
+const homePt = read('src/pages/index.astro');
+const contactPt = read('src/components/Contacto.astro');
+const contactEn = read('src/components/ContactoEn.astro');
+const contactCss = read('src/styles/contact-accessibility.css');
+const sitemap = read('public/sitemap.xml');
+const robots = read('public/robots.txt');
+const notFound = read('src/pages/404.astro');
 const opportunities = read('src/components/Oportunidades.astro');
 const header = read('src/components/Header.astro');
 const footer = read('src/components/Footer.astro');
@@ -59,8 +65,16 @@ const checks = [
   [backToTopScript.includes("window.addEventListener('scroll'") && backToTopScript.includes("button.hidden =") && backToTopScript.includes('window.scrollTo') && backToTopScript.includes('reducedMotion.matches'), 'Scroll visibility and working reduced-motion-aware return to top'],
   [script.includes('initBackToTop();'), 'Shared client script initializes floating control'],
   [script.includes('initNavigation();') && script.includes('initContact();') && navigation.includes('Close menu'), 'Localized interactive navigation'],
-  [contact.includes('Message copied. No data has been sent.') && !/fetch\(|XMLHttpRequest|sendBeacon/.test(contact), 'English contact messaging remains local-only'],
-  [headings.includes('class="section-heading-row"') && portfolio.includes('<SectionHeading') && opportunities.includes('<SectionHeading'), 'Reusable shared section heading'],
+  [contactPt.includes('margarida.consigo@gmail.com') && contactEn.includes('margarida.consigo@gmail.com'), 'Approved public email appears in both languages'],
+  [contactPt.includes('mailto:') && contactEn.includes('mailto:') && !contactPt.includes('id="contact-form"') && !contactEn.includes('id="contact-form"'), 'Direct email links replace the nonfunctional simulated form'],
+  [contact.includes('Endereço de e-mail copiado.') && contact.includes('Email address copied.') && !/fetch\(|XMLHttpRequest|sendBeacon/.test(contact), 'Accessible bilingual copy address fallback without data transmission'],
+  [contactCss.includes(':focus-visible') && contactCss.includes('min-height: 47px'), 'Keyboard focus and reachable touch controls'],
+  [!homePt.includes('<Portfolio />') && !enHome.includes('<Portfolio />') && !header.includes("fragment('portfolio')"), 'No fabricated or placeholder portfolio shown publicly'],
+  [!opportunities.includes('href="#portfolio"') && !read('src/components/OportunidadesEn.astro').includes('href="#portfolio"'), 'Partnership options no longer point at an empty portfolio'],
+  [!homePt.includes('prototype-ribbon') && !enHome.includes('prototype-ribbon'), 'Demonstration ribbon removed from the live homepages'],
+  [notFound.includes('isNotFound={true}') && layout.includes('!isNotFound'), 'Custom 404 without misleading canonical URL'],
+  [sitemap.includes('https://margarida-consigo.github.io/en/resume/') && robots.includes('Sitemap:'), 'Four PT/EN routes prepared in XML sitemap and robots.txt'],
+  [headings.includes('class="section-heading-row"') && opportunities.includes('<SectionHeading'), 'Reusable section headings maintained'],
 ];
 let failures = 0;
 for (const [ok, label] of checks) {
