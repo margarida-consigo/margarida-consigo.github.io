@@ -18,7 +18,7 @@ A saída da compilação é `dist/`. O website publicado é `https://margarida-c
 ## Estrutura
 
 - `src/layouts/BaseLayout.astro` — estrutura HTML, metadados e recursos partilhados.
-- `src/pages/` — rotas `/` e `/curriculo/`.
+- `src/pages/` — rotas `/`, `/curriculo/`, `/en/`, `/en/resume/` e página 404.
 - `src/components/` — componentes e secções reutilizáveis, incluindo `BrandImage.astro` e `SectionHeading.astro`.
 - `src/data/curriculo.ts` — dados curriculares partilhados pelas páginas.
 - `src/styles/site.css` — CSS global consolidado na mesma ordem de cascata do design aprovado; otimizado pelo Astro.
@@ -32,7 +32,7 @@ A saída da compilação é `dist/`. O website publicado é `https://margarida-c
 
 A área do currículo baseia-se no documento fornecido: **Lar Magnólia (09/2017–05/2020), 12.º ano no IEFP (02/2016–01/2017), formação modular de 2021 e formação de 2023**. Não foram inventadas experiências posteriores. Nome público: Isabel Carvalho.
 
-O documento contém telefone, e-mail e fotografia pessoal, mas esses dados **não foram publicados automaticamente**. A ativação dos contactos exige confirmação expressa. O PDF original não foi incluído no repositório.
+O PDF original, o telefone e a fotografia pessoal não foram publicados. O e-mail **margarida.consigo@gmail.com** foi fornecido expressamente como contacto para o website e aparece nas versões PT e EN.
 
 ## Decisões visuais preservadas
 
@@ -58,7 +58,7 @@ O código principal é estático: nenhum servidor, API ou envio automático de d
 - **Fonte de dados** (`src/data/curriculo.ts`): dados transcritos do currículo fornecido. As duas páginas reutilizam a mesma fonte, para evitar informações divergentes.
 - **Estilos** (`src/styles/curriculo.css`): apresentação responsiva da página dedicada, preservando a Boutique Relacional 2.3.
 
-O PDF de origem, o número de telefone e o e-mail nele presentes não foram colocados no repositório. As informações do percurso posterior a 2020 precisam de confirmação antes de serem adicionadas.
+O PDF original, o número de telefone e a fotografia não foram disponibilizados. O e-mail profissional aprovado aparece publicamente. As experiências posteriores a 2020 continuam por confirmar.
 
 ## Refatorização técnica
 
@@ -66,7 +66,7 @@ A antiga estrutura HTML/CSS/JavaScript estático foi convertida para utilizaçã
 
 O design, o monograma e as imagens existentes não foram redesenhados. Como as versões SVG oficiais ainda não foram fornecidas, mantemos os PNG originais da versão aprovada; o carregamento do logótipo no rodapé é diferido.
 
-O formulário continua sem envio, armazenamento ou análise de dados. Não foram adicionadas bibliotecas de UI, integrações externas nem dependências pagas. Não se alteram os conteúdos curriculares nem os contactos pessoais pendentes de validação.
+O formulário demonstrativo foi substituído por ligações `mailto:` e uma opção de copiar o endereço profissional, sem envio de mensagens pelo website. Não foram adicionadas bibliotecas de UI, integrações externas nem dependências pagas. O currículo documentado não foi alterado.
 
 ## Idiomas e identidade do cabeçalho
 
@@ -74,13 +74,13 @@ O formulário continua sem envio, armazenamento ou análise de dados. Não foram
 - **English:** `/en/` e `/en/resume/`.
 - A navegação tem seletor PT/EN que preserva a página equivalente, sem mudar automaticamente o idioma.
 - Cada rota tem `lang`, `canonical` e `hreflang` (PT, EN e `x-default` em português). `noindex,follow` continua ativo enquanto os conteúdos estão em revisão.
-- O cabeçalho usa `/assets/logo-horizontal.png` (2200 × 512, dourado/bordô) numa cartela creme discreta. O rodapé continua com `/assets/logo-branco.png`. Os logótipos são recursos existentes do kit; não foram redesenhados.
+- O cabeçalho usa `/assets/logo-horizontal.png` (2200 × 512), transparente e com sobreposição de lettering para contraste no fundo bordô. O rodapé continua com `/assets/logo-branco.png`. Os logótipos são recursos existentes do kit; não foram redesenhados.
 - As traduções inglesas encontram-se nos componentes `*En.astro` e em `src/data/resume.en.ts`. Entidades, datas e títulos do currículo seguem os dados originais, sem inventar experiências.
-- O formulário de contacto continua a gerar apenas texto local; cópia e mensagens são apresentadas no idioma da página.
+- Os links `mailto:` e o botão de copiar o e-mail existem em ambas as línguas. Não existe formulário com recolha de dados.
 
 ## Revisão futura
 
-A identidade profissional oficial permanece em português no ficheiro gráfico do logótipo. A versão inglesa traduz o conteúdo editorial, sem modificar os elementos gráficos aprovados. Os contactos e trabalhos de terceiros só devem ser divulgados depois de autorizados.
+A identidade profissional oficial permanece em português no ficheiro gráfico do logótipo. A versão inglesa traduz o conteúdo editorial, sem modificar os elementos gráficos aprovados. O endereço de e-mail indicado para contacto foi autorizado para publicação. Outros contactos, dados pessoais ou trabalhos de terceiros só devem ser divulgados após validação.
 
 ## Refinamentos de apresentação (cabeçalho e hero PT)
 
@@ -98,3 +98,12 @@ O website utiliza o componente global `src/components/BackToTop.astro` em todas 
 - O clique executa `window.scrollTo({top: 0})`, com transição suave; a preferência de movimento reduzido é respeitada.
 - O elemento só entra na navegação por teclado quando está visível, tem etiqueta acessível localizada e funciona tanto na homepage como nas páginas de currículo.
 - Estilos: `src/styles/back-to-top.css`. Comportamento: `src/scripts/back-to-top.js`.
+
+## Conteúdo público e próxima revisão
+
+- **Não existem projetos publicados no portefólio.** Foram retirados da homepage os três cartões demonstrativos e o link de navegação «Projetos». O código dos cartões pode ser recuperado futuramente se houver conteúdo real autorizado.
+- **Contacto ativo:** `mailto:margarida.consigo@gmail.com` na secção Contacto e no rodapé. Os cartões de parcerias remetem agora para o contacto.
+- **Apresentação pública:** removidas as faixas de protótipo, mantendo notas factuais sobre o alcance do percurso documentado.
+- **SEO técnico em preparação:** `robots.txt`, `sitemap.xml` com as quatro rotas e `src/pages/404.astro`. A diretiva `noindex,follow` foi **mantida** até aprovação editorial e de SEO; o sitemap por si só não torna o site indexável.
+- **Acessibilidade:** ajustes de contraste e dimensão de textos pequenos e controlos de e-mail, com estilos em `src/styles/contact-accessibility.css`.
+- **Pendências:** experiência profissional posterior a 2020, portefólio real, eventual PDF profissional revisto e validação em navegadores reais. Falta também criar/validar um `package-lock.json` para instalações reproduzíveis quando houver acesso às dependências npm.
