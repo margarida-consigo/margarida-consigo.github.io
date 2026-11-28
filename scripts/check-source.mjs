@@ -71,7 +71,7 @@ const checks = [
   [contact.includes('Endereço de e-mail copiado.') && contact.includes('Email address copied.') && !/fetch\(|XMLHttpRequest|sendBeacon/.test(contact), 'Accessible bilingual copy address fallback without data transmission'],
   [contactCss.includes(':focus-visible') && contactCss.includes('min-height: 44px') && contactCss.includes('min-height: 46px'), 'Keyboard focus and reachable touch controls'],
   [contactPt.includes('contact-card--minimal') && contactEn.includes('contact-card--minimal'), 'Minimal contact panel rendered in both locales'],
-  [contactPt.split('{email}').length === 2 && contactEn.split('{email}').length === 2, 'Email displayed only once per contact section in each language'],
+  [contactPt.split('>{email}</a>').length === 2 && contactEn.split('>{email}</a>').length === 2, 'Email displayed only once per contact section in each language'],
   [!contactPt.includes('contact-intents') && !contactEn.includes('contact-intents') && !contactPt.includes('contact-channel') && !contactEn.includes('contact-channel'), 'Duplicate contact chips and repeated contact block removed'],
   [contactPt.includes('Enviar e-mail') && contactEn.includes('Send an email') && contactPt.includes('data-copy-email={email}') && contactEn.includes('data-copy-email={email}'), 'One prominent email action with accessible secondary copy option'],
   [contactCss.includes('border-top: 1px solid') && contactCss.includes('background: transparent;') && contactCss.includes('grid-template-columns: 1fr;'), 'Elegant responsive contact treatment without heavy card'],
