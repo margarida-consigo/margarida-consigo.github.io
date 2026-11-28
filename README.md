@@ -67,3 +67,17 @@ A antiga estrutura HTML/CSS/JavaScript estático foi convertida para utilizaçã
 O design, o monograma e as imagens existentes não foram redesenhados. Como as versões SVG oficiais ainda não foram fornecidas, mantemos os PNG originais da versão aprovada; o carregamento do logótipo no rodapé é diferido.
 
 O formulário continua sem envio, armazenamento ou análise de dados. Não foram adicionadas bibliotecas de UI, integrações externas nem dependências pagas. Não se alteram os conteúdos curriculares nem os contactos pessoais pendentes de validação.
+
+## Idiomas e identidade do cabeçalho
+
+- **Português (principal):** `/` e `/curriculo/`.
+- **English:** `/en/` e `/en/resume/`.
+- A navegação tem seletor PT/EN que preserva a página equivalente, sem mudar automaticamente o idioma.
+- Cada rota tem `lang`, `canonical` e `hreflang` (PT, EN e `x-default` em português). `noindex,follow` continua ativo enquanto os conteúdos estão em revisão.
+- O cabeçalho usa `/assets/logo-horizontal.png` (2200 × 512, dourado/bordô) numa cartela creme discreta. O rodapé continua com `/assets/logo-branco.png`. Os logótipos são recursos existentes do kit; não foram redesenhados.
+- As traduções inglesas encontram-se nos componentes `*En.astro` e em `src/data/resume.en.ts`. Entidades, datas e títulos do currículo seguem os dados originais, sem inventar experiências.
+- O formulário de contacto continua a gerar apenas texto local; cópia e mensagens são apresentadas no idioma da página.
+
+## Revisão futura
+
+A identidade profissional oficial permanece em português no ficheiro gráfico do logótipo. A versão inglesa traduz o conteúdo editorial, sem modificar os elementos gráficos aprovados. Os contactos e trabalhos de terceiros só devem ser divulgados depois de autorizados.
