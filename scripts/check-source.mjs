@@ -86,6 +86,7 @@ const checks = [
   [!opportunities.includes('href="#portfolio"') && !read('src/components/OportunidadesEn.astro').includes('href="#portfolio"'), 'Partnership options no longer point at an empty portfolio'],
   [!homePt.includes('prototype-ribbon') && !enHome.includes('prototype-ribbon'), 'Demonstration ribbon removed from the live homepages'],
   [notFound.includes('isNotFound={true}') && layout.includes('!isNotFound'), 'Custom 404 without misleading canonical URL'],
+  [notFound.includes('sectionLinksToHome={true}') && header.includes('!sectionLinksToHome'), '404 menu links point to sections on the homepage'],
   [sitemap.includes('https://margarida-consigo.github.io/en/resume/') && robots.includes('Sitemap:'), 'Four PT/EN routes prepared in XML sitemap and robots.txt'],
   [headings.includes('class="section-heading-row"') && opportunities.includes('<SectionHeading'), 'Reusable section headings maintained'],
 ];
