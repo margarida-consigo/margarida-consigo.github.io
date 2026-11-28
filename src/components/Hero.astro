@@ -1,3 +1,6 @@
+---
+import HeroArtwork from './HeroArtwork.astro';
+---
 <section class="hero" id="inicio" aria-labelledby="hero-heading">
       <div class="hero-grid container">
         <div class="hero-copy">
@@ -10,18 +13,7 @@
           </div>
           <p class="hero-aside"><span class="hero-aside-line" aria-hidden="true"></span> Uma marca pessoal. Diferentes oportunidades.</p>
         </div>
-        <div class="hero-art" aria-label="Composição gráfica inspirada na identidade visual de Isabel Carvalho">
-          <div class="art-ring art-ring-one" aria-hidden="true"></div>
-          <div class="art-ring art-ring-two" aria-hidden="true"></div>
-          <div class="art-back-card" aria-hidden="true"></div>
-          <div class="art-paper">
-            <div class="paper-top"><span>ISABEL CARVALHO</span><span>IDENTIDADE</span></div>
-            <img class="paper-monogram" src="/assets/monograma.png" alt="Monograma IC original, em dourado" width="1100" height="568" decoding="async">
-            <div class="paper-bottom"><span>Proximidade. Confiança.<br />Propósito.</span><span class="paper-asterisk" aria-hidden="true">✳</span></div>
-          </div>
-          <div class="art-floating-note"><span class="note-icon" aria-hidden="true">CONEXÕES</span><span>O valor de uma<br><i>boa ligação.</i></span></div>
-          
-        </div>
+        <HeroArtwork locale="pt" />
       </div>
       <div class="hero-base" aria-hidden="true"><span>ISABEL CARVALHO</span><span>·</span><span>SOLUÇÕES & RELAÇÕES COMERCIAIS</span><span>·</span><span>2026</span></div>
     </section>
