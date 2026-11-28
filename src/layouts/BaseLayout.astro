@@ -10,7 +10,7 @@ const { title = 'Isabel Carvalho | Soluções & Relações Comerciais', descript
   <meta name="robots" content="noindex,follow" />
   <meta name="description" content={description} />
   <meta name="generator" content="Astro" />
-  <link rel="canonical" href="https://margarida-consigo.github.io/" />
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site ?? "https://margarida-consigo.github.io").href} />
   <title>{title}</title>
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
   <link rel="apple-touch-icon" href="/assets/favicon-192.png" />
