@@ -4,6 +4,7 @@ const read = p => readFileSync(new URL(p, root), 'utf8');
 const readAll = (...paths) => paths.map(read).join('\n');
 const hero = read('src/components/Hero.astro');
 const heroEn = read('src/components/HeroEn.astro');
+const heroArtwork = read('src/components/HeroArtwork.astro');
 const homeCv = read('src/components/Curriculo.astro');
 const homeCvEn = read('src/components/CurriculoEn.astro');
 const cvData = read('src/data/curriculo.ts');
@@ -39,15 +40,21 @@ const checks = [
   [!hero.includes('Conheça o percurso, descubra possibilidades de colaboração e encontre o melhor ponto de partida para uma conversa.'), 'Approved removed sentence remains absent'],
   [hero.includes('Uma marca pessoal. Diferentes oportunidades.'), 'Portuguese hero statement preserved'],
   [heroEn.includes('One personal brand. Different opportunities.'), 'English statement available'],
+  [hero.includes('<HeroArtwork locale="pt" />') && heroEn.includes('<HeroArtwork locale="en" />'), 'Single shared hero artwork used for PT and EN'],
+  [heroArtwork.includes('<div class="paper-top" aria-hidden="true"></div>') && !heroArtwork.includes('ISABEL CARVALHO') && !heroArtwork.includes('IDENTIDADE') && !heroArtwork.includes('IDENTITY'), 'Duplicate small labels removed from top of the card'],
+  [heroArtwork.includes('src="/assets/monograma.png"') && heroArtwork.includes('role="img"') && heroArtwork.includes('aria-label={illustration}') && heroArtwork.includes('alt=""'), 'Original gold monogram retained with an accessible image description'],
+  [heroArtwork.includes('CONEXÕES') && heroArtwork.includes('CONNECTIONS') && heroArtwork.includes('boa ligação.') && heroArtwork.includes('good connection.'), 'Overlapping note preserved in PT and EN'],
+  [logoCss.includes('.hero-art .paper-top { min-height: 11px;'), 'Blank label area keeps the approved composition spacing'],
   [mobile.includes('.hero-art { display: none !important; }'), 'Mobile hero visual remains hidden'],
   [logoCss.includes('background: transparent;') && !logoCss.includes('background: var(--cream)') && logoCss.includes('.brand-contrast-layer'), 'Transparent header without a cream plaque and with readable lettering'],
   [brand.includes('/assets/logo-horizontal.png') && brand.includes('/assets/logo-branco.png'), 'High-resolution color header logo and white footer logo'],
   [header.includes('variant="color"') && !footer.includes('variant="color"'), 'Color logo only in header'],
   [brand.includes('brand-color-lockup') && brand.includes('brand-contrast-layer'), 'Original colour artwork with a white lettering overlay'],
   [!aboutPt.includes('class="signature-block"') && !aboutEn.includes('class="signature-block"'), 'Redundant About signature removed in both locales'],
-  [hero.includes('Proximidade. Confiança.<br />Propósito.') && logoCss.includes('.hero:not(.hero-en) .paper-bottom'), 'Portuguese paper wording fully shown in two lines'],
+  [heroArtwork.includes('Proximidade. Confiança.<br />Propósito.') && logoCss.includes('.hero:not(.hero-en) .paper-bottom'), 'Portuguese paper wording fully shown in two lines'],
   [routes.includes("home: '/en/'") && routes.includes("resume: '/en/resume/'") && routes.includes("home: '/'") && routes.includes("resume: '/curriculo/'"), 'Four localized URL paths'],
   [header.includes('paths.en[page]') && header.includes('paths.pt[page]'), 'Equivalent language-switch destinations'],
+  [header.includes('class="locale-switch" role="group"') && navigation.includes('toggle.focus()'), 'Accessible language selector and Escape menu focus restoration'],
   [header.includes('const fragment') && header.includes("href={fragment('sobre')}") && header.includes("href={fragment('contacto')}"), 'Cross-page About and Contact links remain localized'],
   [layout.includes("lang={locale === 'en' ? 'en' : 'pt-PT'}") && layout.includes('hreflang="x-default"'), 'HTML language and reciprocal alternates'],
   [layout.includes('href={canonical}') && layout.includes('noindex,follow'), 'Localized canonicals and index policy maintained'],
@@ -79,6 +86,7 @@ const checks = [
   [!opportunities.includes('href="#portfolio"') && !read('src/components/OportunidadesEn.astro').includes('href="#portfolio"'), 'Partnership options no longer point at an empty portfolio'],
   [!homePt.includes('prototype-ribbon') && !enHome.includes('prototype-ribbon'), 'Demonstration ribbon removed from the live homepages'],
   [notFound.includes('isNotFound={true}') && layout.includes('!isNotFound'), 'Custom 404 without misleading canonical URL'],
+  [notFound.includes('sectionLinksToHome={true}') && header.includes('!sectionLinksToHome'), '404 menu links point to sections on the homepage'],
   [sitemap.includes('https://margarida-consigo.github.io/en/resume/') && robots.includes('Sitemap:'), 'Four PT/EN routes prepared in XML sitemap and robots.txt'],
   [headings.includes('class="section-heading-row"') && opportunities.includes('<SectionHeading'), 'Reusable section headings maintained'],
 ];

@@ -18,7 +18,10 @@ export function initNavigation() {
       link.addEventListener('click', () => setOpen(false));
     });
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') setOpen(false);
+      if (event.key !== 'Escape' || toggle.getAttribute('aria-expanded') !== 'true') return;
+      setOpen(false);
+      // Avoid leaving keyboard focus inside a menu that has just been hidden.
+      toggle.focus();
     });
     document.addEventListener('click', (event) => {
       if (!menu.contains(event.target) && !toggle.contains(event.target)) setOpen(false);

@@ -1,0 +1,43 @@
+---
+/** Shared decorative composition on both homepages. Keep artwork text in one place. */
+const { locale = 'pt' } = Astro.props;
+const en = locale === 'en';
+const illustration = en
+  ? 'Decorative gold IC monogram. Closeness, trust, purpose. The value of a good connection.'
+  : 'Monograma IC dourado. Proximidade, confiança, propósito. O valor de uma boa ligação.';
+---
+<div class="hero-art" role="img" aria-label={illustration}>
+  <div class="art-ring art-ring-one" aria-hidden="true"></div>
+  <div class="art-ring art-ring-two" aria-hidden="true"></div>
+  <div class="art-back-card" aria-hidden="true"></div>
+  <div class="art-paper">
+    <!-- Intentionally blank: preserve the approved vertical composition without duplicate labels. -->
+    <div class="paper-top" aria-hidden="true"></div>
+    <img
+      class="paper-monogram"
+      src="/assets/monograma.png"
+      alt=""
+      width="1100"
+      height="568"
+      decoding="async"
+    />
+    <div class="paper-bottom">
+      {en ? (
+        <span>Closeness. Trust. Purpose.</span>
+      ) : (
+        <span>Proximidade. Confiança.<br />Propósito.</span>
+      )}
+      <span class="paper-asterisk" aria-hidden="true">✳</span>
+    </div>
+  </div>
+  <div class="art-floating-note">
+    <span class="note-icon" aria-hidden="true">{en ? 'CONNECTIONS' : 'CONEXÕES'}</span>
+    <span>
+      {en ? (
+        <>The value of a<br /><i>good connection.</i></>
+      ) : (
+        <>O valor de uma<br /><i>boa ligação.</i></>
+      )}
+    </span>
+  </div>
+</div>
