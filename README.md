@@ -107,3 +107,13 @@ O website utiliza o componente global `src/components/BackToTop.astro` em todas 
 - **SEO técnico em preparação:** `robots.txt`, `sitemap.xml` com as quatro rotas e `src/pages/404.astro`. A diretiva `noindex,follow` foi **mantida** até aprovação editorial e de SEO; o sitemap por si só não torna o site indexável.
 - **Acessibilidade:** ajustes de contraste e dimensão de textos pequenos e controlos de e-mail, com estilos em `src/styles/contact-accessibility.css`.
 - **Pendências:** experiência profissional posterior a 2020, portefólio real, eventual PDF profissional revisto e validação em navegadores reais. Falta também criar/validar um `package-lock.json` para instalações reproduzíveis quando houver acesso às dependências npm.
+
+## Refinamento da secção Contacto
+
+O bloco de contacto foi simplificado, preservando a Boutique Relacional 2.3:
+
+- Apresentação em duas colunas, sem caixa branca pesada nem fundos adicionais.
+- E-mail profissional **apresentado uma única vez dentro da secção**, com uma ação principal `mailto:` para escrever e outra discreta para copiar.
+- Removidos os três botões redundantes de motivos de contacto e os textos de instruções repetidos; mantém-se o endereço no rodapé, como acesso global independente.
+- O comportamento de copiar continua a ser local, sem recolha ou envio de dados, com feedback acessível.
+- A versão inglesa acompanha a mesma estrutura, com estilos responsivos e navegação por teclado.
