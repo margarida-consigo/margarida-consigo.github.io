@@ -27,8 +27,11 @@ jobs:
           node --check src/scripts/navigation.js
           node --check src/scripts/contact.js
           node --check src/scripts/back-to-top.js
+          node --check scripts/check-built-links.mjs
       - name: Compilar Astro
         run: npm run build
+      - name: Verificar ligações internas, âncoras e IDs únicos
+        run: node scripts/check-built-links.mjs
       - name: Testar artefactos estáticos
         run: |
           test -s dist/index.html
