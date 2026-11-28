@@ -40,6 +40,14 @@ jobs:
           test -s dist/sitemap.xml
           grep -q 'margarida.consigo@gmail.com' dist/index.html
           grep -q 'margarida.consigo@gmail.com' dist/en/index.html
+          grep -q 'contact-card--minimal' dist/index.html
+          grep -q 'contact-card--minimal' dist/en/index.html
+          grep -q 'Enviar e-mail' dist/index.html
+          grep -q 'Send an email' dist/en/index.html
+          if grep -q 'contact-intents' dist/index.html; then exit 1; fi
+          if grep -q 'contact-intents' dist/en/index.html; then exit 1; fi
+          if grep -q 'contact-email-address' dist/index.html; then exit 1; fi
+          if grep -q 'contact-email-address' dist/en/index.html; then exit 1; fi
           grep -q 'mailto:margarida.consigo@gmail.com' dist/curriculo/index.html
           grep -q 'mailto:margarida.consigo@gmail.com' dist/en/resume/index.html
           grep -q 'Página não encontrada' dist/404.html
