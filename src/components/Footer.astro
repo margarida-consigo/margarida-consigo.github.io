@@ -1,4 +1,16 @@
 ---
 import BrandImage from './BrandImage.astro';
+import { paths } from '../i18n/routes';
+const { locale = 'pt' } = Astro.props;
+const en = locale === 'en';
 ---
-<footer class="site-footer"><div class="container footer-content"><a href="/" aria-label="Ir para a página inicial"><BrandImage loading="lazy" /></a><div><p>Confiança · Proximidade · Excelência</p><small>© <span id="year">2026</span> Isabel Carvalho. Conteúdos profissionais em atualização.</small></div><a class="back-top" href="#topo" aria-label="Voltar ao topo">↑</a></div></footer>
+<footer class="site-footer">
+  <div class="container footer-content">
+    <a href={paths[locale].home} aria-label={en ? 'Go to homepage' : 'Ir para a página inicial'}><BrandImage loading="lazy" /></a>
+    <div>
+      <p>{en ? 'Trust · Closeness · Excellence' : 'Confiança · Proximidade · Excelência'}</p>
+      <small>© <span id="year">2026</span> Isabel Carvalho. {en ? 'Professional content being updated.' : 'Conteúdos profissionais em atualização.'}</small>
+    </div>
+    <a class="back-top" href="#topo" aria-label={en ? 'Back to top' : 'Voltar ao topo'}>↑</a>
+  </div>
+</footer>
