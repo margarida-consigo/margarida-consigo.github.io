@@ -63,3 +63,7 @@
   .contact-email-actions .btn, .contact-copy-email { flex: none; width: 100%; }
   .eyebrow, .side-note, .cv-label, .resume-eyebrow { font-size: 11px; }
 }
+
+.site-footer .footer-email { margin-top: 6px; font-size: 12px; line-height: 1.6; }
+.site-footer .footer-email a { color: #F7E5D9; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.site-footer .footer-email a:focus-visible { outline: 3px solid #D4A353; outline-offset: 3px; }
