@@ -1,9 +1,22 @@
 ---
 import '../styles/site.css';
-const { title = 'Isabel Carvalho | Soluções & Relações Comerciais', description = 'Isabel Carvalho — apresentação profissional, experiência, formação e portefólio em desenvolvimento.' } = Astro.props;
+import '../styles/header-logo.css';
+import { paths } from '../i18n/routes';
+const {
+  locale = 'pt',
+  page = 'home',
+  title = locale === 'en' ? 'Isabel Carvalho | Professional Profile' : 'Isabel Carvalho | Soluções & Relações Comerciais',
+  description = locale === 'en'
+    ? 'Isabel Carvalho — professional profile, experience, training and portfolio in progress.'
+    : 'Isabel Carvalho — apresentação profissional, experiência, formação e portefólio em desenvolvimento.'
+} = Astro.props;
+const base = Astro.site ?? new URL('https://margarida-consigo.github.io');
+const canonical = new URL(paths[locale][page], base).href;
+const ptUrl = new URL(paths.pt[page], base).href;
+const enUrl = new URL(paths.en[page], base).href;
 ---
 <!doctype html>
-<html lang="pt-PT">
+<html lang={locale === 'en' ? 'en' : 'pt-PT'}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -11,7 +24,15 @@ const { title = 'Isabel Carvalho | Soluções & Relações Comerciais', descript
   <meta name="robots" content="noindex,follow" />
   <meta name="description" content={description} />
   <meta name="generator" content="Astro" />
-  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site ?? "https://margarida-consigo.github.io").href} />
+  <link rel="canonical" href={canonical} />
+  <link rel="alternate" hreflang="pt-PT" href={ptUrl} />
+  <link rel="alternate" hreflang="en" href={enUrl} />
+  <link rel="alternate" hreflang="x-default" href={ptUrl} />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:locale" content={locale === 'en' ? 'en_GB' : 'pt_PT'} />
   <title>{title}</title>
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
   <link rel="apple-touch-icon" href="/assets/favicon-192.png" />
