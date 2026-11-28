@@ -1,40 +1,48 @@
-# Isabel Carvalho — Soluções & Relações Comerciais
+# Isabel Carvalho — Website em Astro
 
-Website profissional da Isabel Carvalho, com áreas dedicadas a apresentação, currículo, portefólio e contacto. A angariação de clientes é uma possibilidade complementar, não um objetivo obrigatório.
+Website estático e acessível para GitHub Pages, baseado na identidade visual **Boutique Relacional 2.3** aprovada.
 
-## Estado do projeto
+## Desenvolvimento
 
-**Versão visual aprovada:** Boutique Relacional 2.3 — revisão mobile.
+Requer Node.js 24 (ou versão compatível com Astro 7) e npm.
 
-O repositório é **público** e foi autorizado o lançamento de uma **pré-visualização pública no GitHub Pages**. O conteúdo curricular e o portefólio permanecem demonstrativos/em atualização; a versão integral e a indexação em motores de pesquisa ainda exigem revisão.
+```bash
+npm install
+npm run check:source
+npm run dev
+npm run build
+```
 
-### Decisões visuais preservadas
-
-- Desktop: composição original da Boutique Relacional 2.1, incluindo os cartões com monograma.
-- Mobile (até 620 px): composição gráfica dos cartões oculta, para não ocupar o primeiro ecrã.
-- Mobile: botões de contacto e currículo destacados e a frase «Uma marca pessoal. Diferentes oportunidades.» preservada imediatamente por baixo dos botões.
-- Marca pessoal independente dos parceiros comerciais, com as cores do manual de identidade: bordô `#5A1F2B`, dourado `#D4A353` e creme `#F8F3EC`.
+A saída da compilação é `dist/`. O website publicado é `https://margarida-consigo.github.io/`.
 
 ## Estrutura
 
-- `index.html` — página única com navegação pelas secções.
-- `styles.css` — estilos principais.
-- `refinamentos-v2-1.css` — refinamentos de composição e navegação.
-- `ajuste-mobile-v2-2.css` — layout mobile e mensagem restaurada na v2.3.
-- `script.js` — menu, navegação e preparação local de mensagens.
-- `assets/` — imagens de protótipo, a substituir pelos SVG originais aprovados quando disponíveis.
-- `docs/PUBLICACAO_PENDENTE.md` — tarefas necessárias antes de tornar o site público.
+- `src/layouts/BaseLayout.astro` — metadados e recursos comuns.
+- `src/components/` — secções independentes do website, incluindo `Curriculo.astro`.
+- `src/pages/index.astro` — composição da página inicial.
+- `public/` — recursos estáticos e CSS/JS originais, sem alterações estruturais ao design.
+- `.github/workflows/astro.yml` — compilação e publicação pelo GitHub Actions.
 
-## Testar localmente
+## Currículo
 
-Abra `index.html` num navegador. Não exige compilação nem dependências JavaScript externas. As fontes são carregadas do Google Fonts quando há ligação à internet.
+A área do currículo baseia-se no documento fornecido: **Lar Magnólia (09/2017–05/2020), 12.º ano no IEFP (02/2016–01/2017), formação modular de 2021 e formação de 2023**. Não foram inventadas experiências posteriores. Nome público: Isabel Carvalho.
 
-## Limitações assumidas
+O documento contém telefone, e-mail e fotografia pessoal, mas esses dados **não foram publicados automaticamente**. A ativação dos contactos exige confirmação expressa. O PDF original não foi incluído no repositório.
 
-- A apresentação curricular, os projetos e alguns textos ainda precisam de dados reais validados.
-- O formulário **não envia mensagens**: apenas gera texto para copiar.
-- O HTML mantém `noindex,follow` nesta fase de pré-visualização, para desencorajar a indexação até os conteúdos estarem validados. O cumprimento da diretiva depende dos motores de pesquisa.
-- Os logótipos PNG foram derivados da versão de avaliação. A versão final deverá receber os ficheiros SVG originais.
-- Ainda não existem contactos profissionais confirmados para publicação.
+## Decisões visuais preservadas
 
-**Pré-visualização pública autorizada em 2026-11-27.** Ativação através de Settings → Pages → Deploy from a branch → main → /(root). Antes de promover o site como currículo definitivo, rever os conteúdos e contactos.
+- Composição com monograma no desktop.
+- Composição gráfica ocultada em mobile até 620 px.
+- A frase «Uma marca pessoal. Diferentes oportunidades.» mantém-se após os botões em mobile.
+- A frase de apresentação indicada para remoção foi eliminada.
+- Paleta e recursos visuais da identidade existente.
+
+## Publicação
+
+1. Criar/validar a PR da migração.
+2. Confirmar CI Astro verde (a instalação de dependências necessita de acesso ao npm no GitHub Actions).
+3. Fazer merge em `main` após revisão.
+4. Em Settings → Pages, selecionar **GitHub Actions** como origem. O fluxo `astro.yml` publica `dist/` no Pages.
+5. A página tem `noindex,follow` enquanto o conteúdo público continua em evolução.
+
+O código principal é estático: nenhum servidor, API ou envio automático de dados pessoais.
