@@ -1,11 +1,14 @@
 ---
+import BrandImage from './BrandImage.astro';
+---
+---
 const { page = 'home' } = Astro.props;
 const isHome = page === 'home';
 ---
 <header class="site-header" id="topo">
   <div class="container header-inner">
     <a class="brand" href={isHome ? '#inicio' : '/'} aria-label="Isabel Carvalho — início">
-      <img src="/assets/logo-branco.png" alt="Isabel Carvalho — Soluções & Relações Comerciais" width="703" height="221" />
+      <BrandImage />
     </a>
     <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">
       <span></span><span></span><span></span>
