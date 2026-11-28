@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { resumeSections } from '../../data/resume.en';
+import '../../styles/curriculo.css';
+---
+<BaseLayout
+  locale="en"
+  page="resume"
+  title="Resume | Isabel Carvalho"
+  description="Isabel Carvalho's documented professional experience, education and training, including work at Lar Magnólia."
+>
+  <a class="skip-link" href="#conteudo">Skip to content</a>
+  <div class="prototype-ribbon"><span class="ribbon-dot" aria-hidden="true"></span> Website in development · Professional information being updated</div>
+  <Header locale="en" page="resume" />
+  <main id="conteudo" class="resume-page">
+    <section class="resume-hero" aria-labelledby="resume-heading">
+      <div class="container">
+        <p class="resume-eyebrow">ISABEL CARVALHO <span aria-hidden="true">/</span> BACKGROUND</p>
+        <h1 id="resume-heading">Professional <em>resume.</em></h1>
+        <p class="resume-intro">Professional experience, education and training, clearly organised from the supplied CV.</p>
+        <nav class="resume-contents" aria-label="Resume sections">
+          {resumeSections.map(section => (
+            <a href={`#${section.id}`}><span aria-hidden="true">{section.order}</span> {section.title}</a>
+          ))}
+        </nav>
+      </div>
+    </section>
+    <div class="resume-body">
+      {resumeSections.map(section => (
+        <section class="resume-section" id={section.id} aria-labelledby={`title-${section.id}`}>
+          <div class="container resume-section-grid">
+            <div class="resume-section-label">
+              <p class="eyebrow"><span>{section.order}</span> / BACKGROUND</p>
+              <h2 id={`title-${section.id}`}>{section.title}</h2>
+              <p>{section.intro}</p>
+            </div>
+            <div class="resume-entries">
+              {section.entries.map(entry => (
+                <article class="resume-entry">
+                  <div class="resume-entry-heading">
+                    <div><h3>{entry.title}</h3><p class="resume-organization">{entry.organization}</p></div>
+                    <span class="resume-date">{entry.period}</span>
+                  </div>
+                  {entry.details && (
+                    <ul class="resume-responsibilities">
+                      {entry.details.map(detail => <li>{detail}</li>)}
+                    </ul>
+                  )}
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      ))}
+    </div>
+    <section class="resume-closing" aria-labelledby="resume-closing-heading">
+      <div class="container resume-closing-inner">
+        <div>
+          <h2 id="resume-closing-heading">A professional story <em>still evolving.</em></h2>
+          <p>These details reflect the supplied CV. More recent experience and professional contact information are still being prepared.</p>
+        </div>
+        <div class="resume-closing-links">
+          <a class="btn btn-gold" href="/en/#contacto">Contact <span aria-hidden="true">↗</span></a>
+          <a class="resume-back" href="/en/">Back to homepage <span aria-hidden="true">←</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer locale="en" />
+</BaseLayout>
