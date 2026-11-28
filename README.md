@@ -127,3 +127,4 @@ O bloco de contacto foi simplificado, preservando a Boutique Relacional 2.3:
 - A ilustração tem agora uma descrição acessível. O seletor de idioma é identificado como grupo e o menu mobile devolve o foco ao botão ao fechar por Escape.
 - Os testes de fonte e compilação cobrem a remoção de rótulos, a imagem da marca e a composição em PT/EN.
 - A auditoria `scripts/check-built-links.mjs`, executada no CI após a compilação, verifica automaticamente links internos, âncoras de destino e IDs duplicados nas páginas geradas, sem dependências nem chamadas à rede.
+- Este teste revelou e levou à correção dos atalhos da página 404: «A Isabel», «Como trabalho» e «Contacto» passam a encaminhar para as secções reais da homepage, não para âncoras inexistentes.
