@@ -1,69 +1,117 @@
-/* Small functional updates that preserve the Boutique Relacional palette. */
-.contact-channel a {
+/* A minimal contact presentation; brand colors and typography are retained. */
+.contact-section .contact-layout {
+  grid-template-columns: minmax(0, 1fr) minmax(0, .93fr);
+  gap: clamp(42px, 7vw, 110px);
+  align-items: center;
+}
+.contact-section .contact-left > p:not(.eyebrow) {
+  max-width: 420px;
+}
+.contact-card--minimal {
+  min-width: 0;
+  width: 100%;
+  padding: 26px 0 0;
+  border: none;
+  border-top: 1px solid #DCC8B5;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.contact-card--minimal .contact-mini-label {
+  margin: 0 0 14px;
+  color: #704849;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  line-height: 1.6;
+}
+.contact-card--minimal .contact-primary-email {
   display: inline-block;
   max-width: 100%;
   color: #5A1F2B;
-  font-size: 13px;
-  font-weight: 600;
+  font-family: var(--serif);
+  font-size: clamp(19px, 2.2vw, 27px);
+  line-height: 1.4;
   overflow-wrap: anywhere;
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration-color: #C4A88A;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1px;
 }
-.contact-email-address {
-  margin: 22px 0;
-  padding: 18px 16px;
-  border: 1px solid #D7C1AE;
-  border-radius: 4px;
-  background: #FFF9F2;
-  color: #5A1F2B;
-  font-size: clamp(13px, 1.7vw, 18px);
-  font-weight: 600;
-  line-height: 1.6;
-  overflow-wrap: anywhere;
+.contact-card--minimal .contact-primary-email:hover {
+  text-decoration-color: currentColor;
 }
-.contact-email-address a { text-decoration: underline; text-underline-offset: 3px; }
-.contact-email-actions {
+.contact-quick-actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: stretch;
-  gap: 12px;
+  gap: 12px 19px;
+  align-items: center;
+  margin-top: 31px;
 }
-.contact-email-actions .btn { flex: 1 1 180px; justify-content: center; min-height: 47px; }
-.contact-copy-email {
-  flex: 1 1 140px;
-  min-height: 47px;
-  border: 1px solid #7D4A45;
-  border-radius: 3px;
-  background: transparent;
-  color: #5A1F2B;
-  padding: 11px 16px;
-  font-size: 12px;
-  font-weight: 700;
-}
-.contact-copy-email:hover { background: #F7EDE3; }
-.contact-email-actions .contact-copy-email:focus-visible,
-.contact-email-actions .btn:focus-visible,
-.contact-intents a:focus-visible,
-.contact-email-address a:focus-visible,
-.contact-channel a:focus-visible {
-  outline: 3px solid #9A6B33;
-  outline-offset: 3px;
-}
-.contact-intents a {
+.contact-quick-actions > .btn {
+  flex: none;
   display: inline-flex;
   align-items: center;
-  min-height: 42px;
+  justify-content: center;
+  min-height: 46px;
 }
-.contact-card--email .contact-form-note { margin-top: 21px; }
-.contact-card--email .copy-feedback { margin-top: 13px; }
-/* Make editorial labels more legible without increasing display headings. */
+.contact-card--minimal .contact-copy-email {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-height: 44px;
+  border: none;
+  border-radius: 0;
+  padding: 9px 5px;
+  background: none;
+  color: #5A1F2B;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.contact-card--minimal .contact-copy-email:hover {
+  color: #815A37;
+  background: none;
+}
+.contact-card--minimal .copy-feedback {
+  margin-top: 14px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #356444;
+}
+.contact-card--minimal .copy-feedback:empty {
+  display: none;
+}
+.contact-card--minimal .contact-primary-email:focus-visible,
+.contact-card--minimal .btn:focus-visible,
+.contact-card--minimal .contact-copy-email:focus-visible {
+  outline: 3px solid #9A6B33;
+  outline-offset: 4px;
+}
+/* Editorial labels remain legible without changing the display headings. */
 .eyebrow, .side-note, .cv-label, .resume-eyebrow { font-size: 12px; }
+
+@media (max-width: 920px) {
+  .contact-section .contact-layout { grid-template-columns: 1fr; gap: 32px; }
+  .contact-card--minimal { max-width: 610px; }
+}
 @media (max-width: 620px) {
-  .contact-email-actions { flex-direction: column; }
-  .contact-email-actions .btn, .contact-copy-email { flex: none; width: 100%; }
+  .contact-card--minimal { padding-top: 23px; }
+  .contact-card--minimal .contact-primary-email { font-size: clamp(18px, 5vw, 23px); }
+  .contact-quick-actions { margin-top: 25px; }
+  .contact-quick-actions > .btn { flex: 1 1 190px; }
   .eyebrow, .side-note, .cv-label, .resume-eyebrow { font-size: 11px; }
 }
+@media (prefers-reduced-motion: reduce) {
+  .contact-quick-actions * { transition: none; }
+}
 
+/* The address remains accessible from the global footer without duplication in the contact section. */
 .site-footer .footer-email { margin-top: 6px; font-size: 12px; line-height: 1.6; }
 .site-footer .footer-email a { color: #F7E5D9; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 .site-footer .footer-email a:focus-visible { outline: 3px solid #D4A353; outline-offset: 3px; }
