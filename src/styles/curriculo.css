@@ -1,0 +1,52 @@
+/* Página de currículo — extensão discreta da Boutique Relacional 2.3. */
+.resume-page { background:var(--cream); }
+.resume-hero { padding:75px 0 52px; background:var(--wine); color:#fff; }
+.resume-eyebrow { font-size:11px; font-weight:700; letter-spacing:.16em; color:#EED9C4; }
+.resume-eyebrow span { color:var(--gold); margin-inline:9px; }
+.resume-hero h1 { margin-top:17px; font-size:clamp(43px,6vw,74px); line-height:1.16; }
+.resume-hero h1 em { color:var(--gold); }
+.resume-intro { max-width:690px; margin-top:19px; font-size:14px; line-height:1.9; color:#F3DEDC; }
+.resume-contents { display:flex; flex-wrap:wrap; gap:9px; margin-top:33px; }
+.resume-contents a { display:inline-flex; align-items:center; gap:10px; padding:10px 15px; border:1px solid #E8CCBC70; border-radius:3px; color:#fff; font-size:12px; font-weight:600; }
+.resume-contents a span { color:#E8BE81; font-size:10px; }
+.resume-contents a:hover,.resume-contents a:focus-visible { background:#FFFFFF1A; }
+.resume-section { padding:55px 0; border-top:1px solid #DDCEBF; scroll-margin-top:94px; }
+.resume-section:nth-child(even) { background:#FBF7F1; }
+.resume-section-grid { display:grid; grid-template-columns:minmax(0,.35fr) minmax(0,.65fr); gap:65px; align-items:start; }
+.resume-section-label h2 { font-size:clamp(27px,3vw,39px); line-height:1.25; color:var(--wine); margin:13px 0 14px; }
+.resume-section-label>p:last-child { color:var(--muted); font-size:12px; line-height:1.85; max-width:310px; }
+.resume-entries { display:grid; gap:12px; }
+.resume-entry { padding:25px 26px; border:1px solid #DDCCBB; border-radius:4px; background:#FFFCF8; }
+.resume-entry-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:20px; }
+.resume-entry h3 { color:var(--wine); font-size:clamp(21px,2.1vw,27px); line-height:1.25; }
+.resume-organization { margin-top:8px; color:#69595B; font-size:12px; font-weight:600; }
+.resume-date { flex:none; border:1px solid #CEB8A0; border-radius:3px; padding:6px 9px; color:#704D3F; font-size:11px; line-height:1.5; font-weight:600; white-space:nowrap; }
+.resume-responsibilities { margin:19px 0 0; padding:17px 0 0 21px; border-top:1px solid #E9DCCF; color:#5F5356; font-size:12px; line-height:1.85; }
+.resume-responsibilities li+li { margin-top:7px; }
+.resume-closing { padding:64px 0; background:#EEE3D6; }
+.resume-closing-inner { display:flex; align-items:center; justify-content:space-between; gap:50px; }
+.resume-closing h2 { color:var(--wine); font-size:clamp(29px,3.8vw,45px); line-height:1.25; }
+.resume-closing h2 em { color:var(--cocoa); }
+.resume-closing p { max-width:600px; margin-top:15px; font-size:12px; line-height:1.9; color:var(--muted); }
+.resume-closing-links { display:flex; flex-direction:column; gap:15px; align-items:flex-start; flex:none; }
+.resume-back { font-size:12px; font-weight:600; color:var(--wine); border-bottom:1px solid #9B6B59; }
+@media(max-width:920px) {
+  .resume-hero { padding:60px 0 43px; }
+  .resume-section-grid { grid-template-columns:1fr; gap:22px; }
+  .resume-section-label>p:last-child { max-width:650px; }
+  .resume-closing-inner { align-items:flex-start; flex-direction:column; gap:25px; }
+}
+@media(max-width:620px) {
+  .resume-hero { padding:38px 0 34px; }
+  .resume-hero h1 { font-size:clamp(38px,9vw,54px); }
+  .resume-intro { font-size:13px; line-height:1.7; }
+  .resume-contents { gap:8px; margin-top:25px; }
+  .resume-contents a { font-size:11px; padding:9px 10px; }
+  .resume-section { padding:39px 0; }
+  .resume-section-label h2 { font-size:29px; }
+  .resume-entry { padding:21px 19px; }
+  .resume-entry-heading { display:block; }
+  .resume-date { display:inline-block; margin-top:13px; white-space:normal; }
+  .resume-responsibilities { font-size:12px; }
+  .resume-closing { padding:47px 0; }
+}
