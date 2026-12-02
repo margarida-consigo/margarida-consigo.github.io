@@ -1,24 +1,22 @@
 ---
-/** Shared decorative composition on both homepages. Keep artwork text in one place. */
 const { locale = 'pt' } = Astro.props;
 const en = locale === 'en';
 const illustration = en
-  ? 'Decorative gold IC monogram. Closeness, trust, purpose. The value of a good connection.'
-  : 'Monograma IC dourado. Proximidade, confiança, propósito. O valor de uma boa ligação.';
+  ? 'Decorative MC monogram in burgundy and gold. Closeness, trust, purpose. The value of a good connection.'
+  : 'Monograma MC bordô e dourado. Proximidade, confiança, propósito. O valor de uma boa ligação.';
 ---
 <div class="hero-art" role="img" aria-label={illustration}>
   <div class="art-ring art-ring-one" aria-hidden="true"></div>
   <div class="art-ring art-ring-two" aria-hidden="true"></div>
   <div class="art-back-card" aria-hidden="true"></div>
   <div class="art-paper">
-    <!-- Intentionally blank: preserve the approved vertical composition without duplicate labels. -->
     <div class="paper-top" aria-hidden="true"></div>
     <img
       class="paper-monogram"
-      src="/assets/monograma.png"
+      src="/assets/margarida-monograma.svg"
       alt=""
-      width="1100"
-      height="568"
+      width="504"
+      height="332"
       decoding="async"
     />
     <div class="paper-bottom">
