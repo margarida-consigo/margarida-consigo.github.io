@@ -9,10 +9,10 @@ const {
   locale = 'pt',
   page = 'home',
   isNotFound = false,
-  title = locale === 'en' ? 'Isabel Carvalho | Professional Profile' : 'Isabel Carvalho | Percurso profissional',
+  title = locale === 'en' ? 'Margarida Carvalho | Professional Profile' : 'Margarida Carvalho | Soluções & Relações Comerciais',
   description = locale === 'en'
-    ? 'Explore Isabel Carvalho’s professional background, education and training. Contact by email.'
-    : 'Conheça o percurso, a experiência e a formação de Isabel Carvalho. Contacto profissional por e-mail.'
+    ? 'Margarida Carvalho — professional presentation, commercial relationships and contact by email.'
+    : 'Margarida Carvalho — apresentação profissional e soluções & relações comerciais. Contacto direto por e-mail.'
 } = Astro.props;
 const base = Astro.site ?? new URL('https://margarida-consigo.github.io');
 const canonical = new URL(paths[locale][page], base).href;
@@ -37,13 +37,13 @@ const enUrl = new URL(paths.en[page], base).href;
     </>
   )}
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Margarida Carvalho" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   {!isNotFound && <meta property="og:url" content={canonical} />}
   <meta property="og:locale" content={locale === 'en' ? 'en_GB' : 'pt_PT'} />
   <title>{title}</title>
-  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
-  <link rel="apple-touch-icon" href="/assets/favicon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="/assets/margarida-monograma.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet" />
