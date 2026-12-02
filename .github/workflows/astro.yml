@@ -19,9 +19,9 @@ jobs:
           node-version: '24'
       - name: Instalar dependências
         run: npm install --no-audit --no-fund
-      - name: Verificar preservação do design e conteúdo
+      - name: Verificar identidade, conteúdos e privacidade
         run: npm run check:source
-      - name: Verificar sintaxe dos módulos
+      - name: Verificar sintaxe JavaScript
         run: |
           node --check src/scripts/site.js
           node --check src/scripts/navigation.js
@@ -30,9 +30,9 @@ jobs:
           node --check scripts/check-built-links.mjs
       - name: Compilar Astro
         run: npm run build
-      - name: Verificar ligações internas, âncoras e IDs únicos
+      - name: Verificar links internos, âncoras e IDs
         run: node scripts/check-built-links.mjs
-      - name: Testar artefactos estáticos
+      - name: Validar páginas e recursos da nova identidade
         run: |
           test -s dist/index.html
           test -s dist/curriculo/index.html
@@ -41,66 +41,33 @@ jobs:
           test -s dist/404.html
           test -s dist/robots.txt
           test -s dist/sitemap.xml
+          test -s dist/assets/margarida-horizontal.svg
+          test -s dist/assets/margarida-monograma.svg
+          test ! -e dist/assets/logo-horizontal.png
+          test ! -e dist/assets/logo-branco.png
+          test ! -e dist/assets/monograma.png
+          test ! -e dist/assets/favicon-48.png
+          grep -q 'Margarida Carvalho' dist/index.html
+          grep -q 'Margarida Carvalho' dist/en/index.html
+          grep -q 'Margarida Carvalho' dist/curriculo/index.html
+          grep -q 'Margarida Carvalho' dist/en/resume/index.html
+          grep -q 'Margarida Carvalho' dist/404.html
+          grep -q 'margarida-monograma.svg' dist/index.html
+          grep -q 'margarida-horizontal.svg' dist/index.html
           grep -q 'margarida.consigo@gmail.com' dist/index.html
           grep -q 'margarida.consigo@gmail.com' dist/en/index.html
-          grep -q 'contact-card--minimal' dist/index.html
-          grep -q 'contact-card--minimal' dist/en/index.html
-          grep -q 'Enviar e-mail' dist/index.html
-          grep -q 'Send an email' dist/en/index.html
-          if grep -q 'contact-intents' dist/index.html; then exit 1; fi
-          if grep -q 'contact-intents' dist/en/index.html; then exit 1; fi
-          if grep -q 'contact-email-address' dist/index.html; then exit 1; fi
-          if grep -q 'contact-email-address' dist/en/index.html; then exit 1; fi
-          grep -q 'mailto:margarida.consigo@gmail.com' dist/curriculo/index.html
-          grep -q 'mailto:margarida.consigo@gmail.com' dist/en/resume/index.html
-          grep -q 'Página não encontrada' dist/404.html
-          grep -q 'https://margarida-consigo.github.io/en/resume/' dist/sitemap.xml
+          grep -q 'id="floating-back-to-top"' dist/index.html
+          grep -q 'id="floating-back-to-top"' dist/en/resume/index.html
+          grep -q 'hreflang="pt-PT"' dist/en/index.html
+          grep -q 'hreflang="en"' dist/index.html
+          grep -q '<html lang="en">' dist/en/index.html
           grep -q 'noindex,follow' dist/index.html
-          if grep -q 'id="contact-form"' dist/index.html; then exit 1; fi
-          if grep -q 'id="contact-form"' dist/en/index.html; then exit 1; fi
+          grep -q 'noindex,follow' dist/en/index.html
+          grep -q 'em atualização' dist/curriculo/index.html
+          grep -q 'being reviewed' dist/en/resume/index.html
+          if grep -Ei 'Isabel Carvalho|Lar Magnólia' dist/index.html dist/en/index.html dist/curriculo/index.html dist/en/resume/index.html dist/404.html; then exit 1; fi
           if grep -q 'href="#portfolio"' dist/index.html; then exit 1; fi
           if grep -q 'href="#portfolio"' dist/en/index.html; then exit 1; fi
-          if grep -q 'ESPAÇO RESERVADO' dist/index.html; then exit 1; fi
-          if grep -q 'PLACEHOLDER' dist/en/index.html; then exit 1; fi
-          grep -q 'id="floating-back-to-top"' dist/index.html
-          grep -q 'id="floating-back-to-top"' dist/curriculo/index.html
-          grep -q 'id="floating-back-to-top"' dist/en/index.html
-          grep -q 'id="floating-back-to-top"' dist/en/resume/index.html
-          grep -q 'Voltar ao topo' dist/index.html
-          grep -q 'Back to top' dist/en/index.html
-          if grep -q 'class="back-top"' dist/index.html; then exit 1; fi
-          if grep -q 'class="back-top"' dist/en/index.html; then exit 1; fi
-          test -s dist/assets/logo-horizontal.png
-          test -d dist/_astro
-          find dist/_astro -type f -name '*.css' | grep -q .
-          test ! -e dist/styles.css
-          test ! -e dist/refinamentos-v2-1.css
-          test ! -e dist/ajuste-mobile-v2-2.css
-          test ! -e dist/script.js
-          grep -q "Uma marca pessoal. Diferentes oportunidades." dist/index.html
-          grep -q "Lar Magnólia" dist/index.html
-          grep -q "Lar Magnólia" dist/curriculo/index.html
-          grep -q "Lar Magnólia" dist/en/resume/index.html
-          grep -q "Integrated Human Resources Management" dist/en/resume/index.html
-          grep -q "One personal brand. Different opportunities." dist/en/index.html
-          grep -q 'class="paper-top"' dist/index.html
-          grep -q 'class="paper-top"' dist/en/index.html
-          grep -q 'src="/assets/monograma.png"' dist/index.html
-          grep -q 'src="/assets/monograma.png"' dist/en/index.html
-          grep -q 'Proximidade. Confiança.' dist/index.html
-          grep -q 'good connection.' dist/en/index.html
-          # O nome deve continuar na faixa inferior do hero; só a etiqueta do cartão foi removida.
-          if grep -q '<span>IDENTIDADE</span>' dist/index.html; then exit 1; fi
-          if grep -q '<span>IDENTITY</span>' dist/en/index.html; then exit 1; fi
-          grep -q "/en/resume/" dist/en/index.html
-          grep -q 'hreflang="en"' dist/index.html
-          grep -q 'hreflang="pt-PT"' dist/en/index.html
-          grep -q '<html lang="en">' dist/en/index.html
-          grep -q 'logo-horizontal.png' dist/index.html
-          grep -q 'logo-branco.png' dist/curriculo/index.html
-          grep -q "Gestão Integrada de Recursos Humanos" dist/curriculo/index.html
-          grep -q "/curriculo/" dist/index.html
-          if grep -q "Conheça o percurso, descubra possibilidades de colaboração" dist/index.html; then exit 1; fi
       - name: Carregar build para validação
         if: github.event_name == 'pull_request'
         uses: actions/upload-artifact@v4

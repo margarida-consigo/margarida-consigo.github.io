@@ -1,83 +1,54 @@
-/* Transparent brand for the burgundy header: original gold monogram and
-   gold underline; exact original letter outlines in white for contrast.
-   No background, cartouche, redraw or raster modification. */
+/* Margarida Carvalho — Manual de Identidade Visual, 2026.
+   The dark header/footer use the original MC silhouette in white (manual p. 6).
+   The SVG assets derive from the source art embedded in the supplied manual. */
 .site-header .brand {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex: 0 0 auto;
   background: transparent;
   padding: 0;
+  border: none;
   border-radius: 0;
-  flex: 0 0 auto;
 }
-.site-header .brand-color-lockup {
-  position: relative;
-  display: block;
-  width: 220px;
-  max-width: 100%;
-  aspect-ratio: 2200 / 512;
-}
-.site-header .brand .brand-color-lockup img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.site-header .brand .brand-contrast-layer {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  filter: brightness(0) invert(1);
-  /* Clip only name and subtitle. Keep gold monogram, divider and underline. */
-  clip-path: inset(0 0 27% 38%);
-}
+.brand-picture { display: block; width: min(100%, 252px); }
+.brand-picture img { display: block; width: 100%; height: auto; }
+.site-header .brand-picture { width: 252px; }
+.site-header .brand-picture img,
+.site-footer .brand-picture img { filter: brightness(0) invert(1); }
+.site-footer .brand-picture { width: 240px; max-width: 100%; }
 .primary-nav .locale-switch {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 0;
-  white-space: nowrap;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .05em;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 6px 0; white-space: nowrap;
+  font-size: 11px; font-weight: 700; letter-spacing: .05em;
 }
-.primary-nav .locale-switch a {
-  color: #E8D5D4;
-  padding: 6px 2px;
-}
+.primary-nav .locale-switch a { color: #E8D5D4; padding: 6px 2px; }
 .primary-nav .locale-switch a[aria-current="true"] { color: #E9BF83; }
 .primary-nav .locale-switch a[aria-current="true"]::after { display: none; }
 .primary-nav .locale-switch .locale-separator { opacity: .5; font-weight: 400; }
 @media (max-width: 1150px) {
-  .site-header .brand-color-lockup { width: 196px; }
+  .site-header .brand-picture { width: 218px; }
   .primary-nav { gap: 17px; }
 }
 @media (max-width: 920px) {
-  .site-header .brand-color-lockup { width: 186px; }
+  .site-header .brand-picture { width: 220px; }
   .primary-nav .locale-switch { justify-content: center; padding: 11px 0 2px; }
 }
 @media (max-width: 620px) {
-  .site-header .brand-color-lockup { width: 174px; }
+  /* Manual: at reduced sizes use just the MC symbol without the subtitle. */
+  .site-header .brand-picture { width: 62px; }
+  .site-footer .brand-picture { width: 78px; }
+  .site-header .brand-picture img,
+  .site-footer .brand-picture img { aspect-ratio: 504 / 332; }
 }
-@media (max-width: 365px) {
-  .site-header .brand-color-lockup { width: 152px; }
-}
-
-/* Allow translated hero text to wrap without cropping the approved artwork. */
-.hero-en h1 { font-size:clamp(45px,4.7vw,70px); white-space:normal; }
-@media (max-width:620px) { .hero-en h1 { font-size:clamp(36px,8.5vw,49px); } }
-
-/* The labels have been removed from the paper; keep their original vertical
-   space so the approved monogram and bottom copy do not jump upwards. */
+@media (max-width: 365px) { .site-header .brand-picture { width: 56px; } }
+/* Keep English headline legible without changing the approved hero geometry. */
+.hero-en h1 { font-size: clamp(45px, 4.7vw, 70px); white-space: normal; }
+@media (max-width: 620px) { .hero-en h1 { font-size: clamp(36px, 8.5vw, 49px); } }
+/* Keep the original paper layout while placing the new MC monogram. */
 .hero-art .paper-top { min-height: 11px; flex-shrink: 0; }
-
-/* Portuguese identity card: keep all three words visible in the paper area
-   not covered by the overlapping note, without changing the English card. */
 .hero:not(.hero-en) .paper-bottom { align-items: flex-start; }
 .hero:not(.hero-en) .paper-bottom > span:first-child {
-  display: block;
-  width: 160px;
-  max-width: 100%;
-  flex: 0 1 160px;
-  font-size: 12px;
-  line-height: 1.5;
+  display: block; width: 160px; max-width: 100%;
+  flex: 0 1 160px; font-size: 12px; line-height: 1.5;
 }

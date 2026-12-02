@@ -10,17 +10,17 @@ const fragment = (id) => isHome && !sectionLinksToHome ? `#${id}` : `${home}#${i
 ---
 <header class="site-header" id="topo">
   <div class="container header-inner">
-    <a class="brand" href={home} aria-label={en ? 'Isabel Carvalho — home' : 'Isabel Carvalho — início'}>
-      <BrandImage variant="color" />
+    <a class="brand" href={home} aria-label={en ? 'Margarida Carvalho — home' : 'Margarida Carvalho — início'}>
+      <BrandImage />
     </a>
     <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label={en ? 'Open menu' : 'Abrir menu'}>
       <span></span><span></span><span></span>
     </button>
     <nav class="primary-nav" id="menu-principal" aria-label={en ? 'Main navigation' : 'Navegação principal'}>
-      <a href={fragment('sobre')}>{en ? 'About Isabel' : 'A Isabel'}</a>
+      <a href={fragment('sobre')}>{en ? 'About Margarida' : 'A Margarida'}</a>
       <a href={fragment('abordagem')}>{en ? 'Approach' : 'Como trabalho'}</a>
-      <a href={resume} aria-current={isHome ? undefined : 'page'}>{en ? 'Resume' : 'Currículo'}</a>
-      <a href={fragment('contacto')} class="nav-cta">{en ? 'Get in touch' : 'Falar com a Isabel'} <span aria-hidden="true">↗</span></a>
+      <a href={resume} aria-current={isHome ? undefined : 'page'}>{en ? 'Background' : 'Percurso'}</a>
+      <a href={fragment('contacto')} class="nav-cta">{en ? 'Contact Margarida' : 'Falar com a Margarida'} <span aria-hidden="true">↗</span></a>
       <span class="locale-switch" role="group" aria-label={en ? 'Choose language' : 'Escolher idioma'}>
         <a href={paths.pt[page]} lang="pt-PT" hreflang="pt-PT" aria-current={!en ? 'true' : undefined} aria-label="Português">PT</a>
         <span class="locale-separator" aria-hidden="true">/</span>
