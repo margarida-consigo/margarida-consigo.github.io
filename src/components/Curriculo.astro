@@ -1,48 +1,22 @@
----
-import { cvSections } from '../data/curriculo';
-const experience = cvSections[0].entries[0];
-const schooling = cvSections[1].entries[0];
-const complementaryCount = cvSections[2].entries.length;
-const modularCount = cvSections[3].entries.length;
----
 <section class="section cv-section" id="curriculo" aria-labelledby="cv-heading">
   <div class="container cv-layout">
     <div class="cv-sidebar">
       <p class="eyebrow"><span>04</span> / PERCURSO</p>
-      <h2 id="cv-heading">O essencial,<br><em>à primeira vista.</em></h2>
-      <p>Um resumo do percurso documentado, com experiência profissional e formação. Consulte a página dedicada para conhecer os detalhes.</p>
-      <div class="cv-badge"><span>IC</span><small>Experiência documentada até 2020<br />Formação apresentada até 2023</small></div>
-      <a class="inline-action cv-cta" href="/curriculo/">Ver currículo completo <span aria-hidden="true">↗</span></a>
+      <h2 id="cv-heading">O percurso,<br /><em>com autenticidade.</em></h2>
+      <p>A apresentação detalhada da experiência e formação profissional está a ser revista para refletir fielmente o percurso de Margarida Carvalho.</p>
+      <div class="cv-badge"><span>MC</span><small>Margarida Carvalho<br />Soluções & Relações Comerciais</small></div>
+      <a class="inline-action cv-cta" href="/curriculo/">Ver percurso profissional <span aria-hidden="true">↗</span></a>
     </div>
     <div class="cv-list">
       <article class="cv-item">
         <span class="cv-icon" aria-hidden="true">✦</span>
-        <div>
-          <div class="cv-label">01 / EXPERIÊNCIA</div>
-          <h3>{experience.title} — {experience.organization}</h3>
-          <p>Cuidados e acompanhamento a pessoas dependentes e semidependentes.</p>
-        </div>
-        <span class="cv-meta">{experience.period}</span>
+        <div><div class="cv-label">01 / EXPERIÊNCIA</div><h3>Experiência profissional</h3><p>Informação detalhada em atualização, sujeita a validação antes da publicação.</p></div>
       </article>
       <article class="cv-item">
         <span class="cv-icon" aria-hidden="true">◇</span>
-        <div>
-          <div class="cv-label">02 / ESCOLARIDADE</div>
-          <h3>{schooling.title} — {schooling.organization}</h3>
-          <p>Escolaridade indicada no currículo disponibilizado.</p>
-        </div>
-        <span class="cv-meta">{schooling.period}</span>
+        <div><div class="cv-label">02 / FORMAÇÃO</div><h3>Formação e competências</h3><p>Os dados curriculares serão apresentados quando estiverem confirmados.</p></div>
       </article>
-      <article class="cv-item">
-        <span class="cv-icon" aria-hidden="true">✳</span>
-        <div>
-          <div class="cv-label">03 / FORMAÇÃO</div>
-          <h3>Formação complementar e modular</h3>
-          <p>{complementaryCount} formações em 2023 e {modularCount} módulos em 2021, apresentados na página de currículo.</p>
-        </div>
-        <span class="cv-meta">2021–2023</span>
-      </article>
-      <div class="cv-footnote"><span aria-hidden="true">ⓘ</span><p>Esta apresentação utiliza apenas os dados do currículo enviado. Informações profissionais posteriores encontram-se por confirmar.</p></div>
+      <div class="cv-footnote"><span aria-hidden="true">ⓘ</span><p>Para conhecer melhor o perfil profissional, pode entrar em contacto diretamente por e-mail.</p></div>
     </div>
   </div>
 </section>
