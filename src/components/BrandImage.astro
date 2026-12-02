@@ -1,35 +1,15 @@
 ---
 const { loading = 'eager', variant = 'white' } = Astro.props;
-const colored = variant === 'color';
 ---
-{colored ? (
-  <span class="brand-color-lockup">
-    <img
-      src="/assets/logo-horizontal.png"
-      alt="Isabel Carvalho — Soluções & Relações Comerciais"
-      width="2200"
-      height="512"
-      loading={loading}
-      decoding="async"
-    />
-    <img
-      class="brand-contrast-layer"
-      src="/assets/logo-horizontal.png"
-      alt=""
-      aria-hidden="true"
-      width="2200"
-      height="512"
-      loading={loading}
-      decoding="async"
-    />
-  </span>
-) : (
+<picture class="brand-picture">
+  <source media="(max-width: 620px)" srcset="/assets/margarida-monograma.svg" />
   <img
-    src="/assets/logo-branco.png"
-    alt="Isabel Carvalho — Soluções & Relações Comerciais"
-    width="703"
-    height="221"
+    class={variant === 'white' ? 'brand-mark brand-mark--white' : 'brand-mark'}
+    src="/assets/margarida-horizontal.svg"
+    alt="Margarida Carvalho — Soluções & Relações Comerciais"
+    width="1120"
+    height="256"
     loading={loading}
     decoding="async"
   />
-)}
+</picture>
